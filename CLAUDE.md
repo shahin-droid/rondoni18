@@ -58,6 +58,8 @@ Per ogni richiesta:
 - **ESC disattivato** (26/11/2026): non chiude le finestre né fa uscire dalla pagina (si perdeva il lavoro); chiude solo
   menu e ingrandimenti. Le finestre si chiudono con Annulla o Salva.
 - L'intestazione della commessa resta visibile scorrendo (sticky, senza sfarfallio).
+- Nelle tabelle lunghe l'**intestazione delle colonne resta fissa** scorrendo (classe `dp-scroll`: tabella che scorre
+  dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento).
 - Le fasi completate si chiudono (`details.fase-chiusa`); i binari arredi/varianti scorrono separati.
 
 ### Workflow
