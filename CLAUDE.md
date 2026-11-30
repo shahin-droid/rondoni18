@@ -158,7 +158,7 @@ Per ogni richiesta:
   (Cucina + Elettrodomestici) usando il prezzo del pacchetto già presente nell'abaco. Le righe di descrizione sotto il
   prezzo che iniziano in minuscolo o con una cifra restano della voce sopra (`coda`). Trova l'unità (`normCod`:
   P-01.01 = P-1-01; codice = P (piano) + piano + codice dell'unità nel piano: P-1 = piano −1, PR = piano rialzato, P1/P2/P3 = piano 1/2/3
-  (es. P-1-01 = piano −1 unità 01, P2-05 = piano 2 unità 05);
+  si scrive col **punto** prima dell'unità (titolare 30/11/2026: P-1.01, PR.01, P2.05; `fmtCodUnita`, anche nell'import Excel);
   il codice letto nel PDF resta in `u.dpFonte.cod` e si vede accanto all'unità), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
   assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Lo sconto cliente va messo a mano.
 - Ogni appartamento ha il **suo pack** (`u.dp.righe`: categoria `CAT_DP`, brand, q.tà, listino, sconto d'acquisto dal brand,

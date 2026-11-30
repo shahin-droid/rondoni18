@@ -2337,6 +2337,8 @@ function pcCat(sez,desc){const d=(desc||'').toLowerCase(),s=(sez||'').toLowerCas
   if(/^cucina/.test(d))return'Cucina';if(/^(pacchetto|eldom|elettrodom)|eldom|pacchetto elettrodom/.test(d)||(/^(frigo|lavastov|forno|piano (a )?induzione|piano cottura|cappa)/.test(d)))return'Elettrodomestici';if(/cucina/.test(s))return'Cucina';if(/bagno/.test(sd))return'Mobile bagno';
   if(/divano/.test(sd))return'Divano';if(/^tavolo/.test(d))return'Tavolo';if(/sedi[ae]/.test(d))return'Sedie';if(/armadi/.test(d))return'Armadio';if(/^letto|\bletto\b/.test(d))return'Letto';
   if(/comodin/.test(d))return'Comodini';if(/madia|basi|mobile tv|living|soggiorno/.test(sd))return'Madia / mobile TV';return'Altro'}
+/* codice unità: P + piano (-1, R, 1, 2…) + punto + unità nel piano (P-1.01, PR.01, P2.05) */
+const fmtCodUnita=x=>{const t=String(x||'').toUpperCase().trim().replace(/\s/g,'');const m=t.match(/^P(R|-?\d+)[-.](\d+)$/);return m?'P'+(m[1]==='R'?'R':String(+m[1]))+'.'+m[2].padStart(2,'0'):t};
 const normCod=x=>String(x||'').toUpperCase().replace(/\./g,'-').replace(/\s/g,'').replace(/(^|\D)0+(\d)/g,'$1$2');
 function pcApplica(c,u,P,brand){const k=dpK(c);c.dpAbaco=c.dpAbaco||[];const nd=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/[.;,\s]+$/,'');u.dpAss={};let nuovi=0;const ass=[];
   const voci=[];P.items.forEach(x=>{const v={cat:pcCat(x.sez,x.desc),desc:x.desc,listino:x.listino,prezzo:x.prezzo};
@@ -3065,9 +3067,9 @@ const A={
     intro:'Nell\'Excel seleziona le righe (anche con l\'intestazione) e incollale qui. Colonne nell\'ordine: <b>codice · tipologia · quota sviluppatore</b>, e se ci sono <b>listino · offerta</b>. Le unità che esistono già si aggiornano, le altre si creano.',
     fields:[{k:'testo',l:'Righe copiate dall\'Excel',type:'textarea',wide:true,ph:'P1-01\tBILO\t2000\t21481\t18205'}],okLabel:'Carica',
     onSave:o=>{const lines=String(o.testo||'').split(/\r?\n/).map(l=>l.split(/\t|;/).map(x=>x.trim())).filter(x=>x[0]);let nu=0,ag=0;c.tipologici=c.tipologici||[];
-      lines.forEach(x=>{const q=numXl(x[2]);if(q==null&&!/^\d/.test(x[2]||''))return;const cod=x[0].toUpperCase(),tip=(x[1]||'').toUpperCase();
+      lines.forEach(x=>{const q=numXl(x[2]);if(q==null&&!/^\d/.test(x[2]||''))return;const cod=fmtCodUnita(x[0]),tip=(x[1]||'').toUpperCase();
         let t=tip&&c.tipologici.find(y=>y.nome.toUpperCase()===tip);if(tip&&!t){t={id:uid(),nome:tip,unita:0,mq:null,prezzo:null};c.tipologici.push(t)}
-        let u=unitaDi(c.id).find(y=>y.codice.toUpperCase()===cod);if(!u){u={id:uid(),commessaId:c.id,codice:cod,tipologicoId:t?t.id:'',acquirente:'',prezzo:null,pack:null,varianti:false,stato:'Da contattare',preliminare:'',rogito:'',rilievo:'',note:''};S.unita.push(u);nu++}else{ag++;if(t)u.tipologicoId=t.id}
+        let u=unitaDi(c.id).find(y=>normCod(y.codice)===normCod(cod));if(u)u.codice=cod;if(!u){u={id:uid(),commessaId:c.id,codice:cod,tipologicoId:t?t.id:'',acquirente:'',prezzo:null,pack:null,varianti:false,stato:'Da contattare',preliminare:'',rogito:'',rilievo:'',note:''};S.unita.push(u);nu++}else{ag++;if(t)u.tipologicoId=t.id}
         u.dpQuota=q;u.dp=u.dp||{righe:[]};const L=numXl(x[3]),Of=numXl(x[4]);if(L!=null)u.dp.listinoMan=L;if(Of!=null)u.dp.off=Of;dpAggiorna(c,u)});
       c.tipologici.forEach(t=>t.unita=unitaDi(c.id).filter(u=>u.tipologicoId===t.id).length);if(!+c.unitaTot||+c.unitaTot<unitaDi(c.id).length)c.unitaTot=unitaDi(c.id).length;
       if(!nu&&!ag){$('#formErr').innerHTML='<div class="error">Non ho trovato righe con codice, tipologia e quota: controlla di aver copiato le colonne giuste.</div>';return false}
