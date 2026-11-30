@@ -131,6 +131,12 @@ Per ogni richiesta:
   e si **assegnano agli appartamenti** dove vanno bene (`u.dpAss` per posto: Cucina, Armadio, Armadio 2, …; "Assegna" su più
   appartamenti insieme o la matrice "Arredi tipo per appartamento"). Il pack di un appartamento = somma degli arredi tipo
   assegnati (`dpRighe`) + eventuali voci in più solo sue. Cambiando un arredo tipo cambiano tutti i pack che lo usano.
+- **Scheda Design Pack in tre sezioni** (`ui.dpSez`, titolare 30/11/2026): **1 · Prodotti** (catalogo della commessa =
+  abaco degli arredi tipo, caricabile dai PDF) → **2 · Abaco unità ↔ prodotti** (matrice appartamenti × prodotti) →
+  **3 · Offerta per unità** (pack, quota sviluppatore, prezzo al cliente, forfait). **Margine target** della commessa
+  (`c.dpMarg`, default 30%): per ogni prodotto "→ x%" = sconto cliente che dà il margine (`dpScTarget`), "Applica il margine
+  target a tutti"; colonna Margine per prodotto (`dpMargProd`). La scheda "Tipologici" nel Design Pack si chiama
+  "Tipologie appartamenti" (BILO/TRILO…): i prodotti tipo stanno nella sezione Prodotti.
 - **Preventivi PDF del brand** (Pensare Casa fa un PDF per appartamento): "Carica i preventivi PDF del brand" (`dpPdf`, anche
   molti file insieme) legge "APPARTAMENTO P-01.01", le sezioni e per ogni voce descrizione, "Totale Listino € X + IVA" e
   "Prezzo Between € Y + IVA", più il trasporto e montaggio (`pdfRigheCol`, `pcParse`, `pcCat`). Trova l'unità (`normCod`:
