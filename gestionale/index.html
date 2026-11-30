@@ -14,7 +14,17 @@ input.grid-input:not([type=number]):focus{min-width:260px;position:relative;z-in
 .binari{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;position:sticky;top:calc(var(--commTop,0px) + 8px)}.binario{max-height:calc(100vh - var(--commTop,0px) - 24px);overflow-y:auto;padding:0 6px 20px 2px;overscroll-behavior:contain}.binario .eyebrow{position:sticky;top:0;background:var(--bg);z-index:2;padding:4px 0}details.fase-chiusa{opacity:.85}details.fase-chiusa[open]{opacity:1}details.fase-chiusa>summary::-webkit-details-marker{display:none}@media(max-width:900px){.binari{grid-template-columns:1fr;position:static}.binario{max-height:none;overflow:visible}}
 details.fase-chiusa .fase-dentro>.panel{border:0;box-shadow:none;margin:0;border-top:1px solid var(--line);border-radius:0}details.fase-chiusa[open]>summary{border-bottom:0}
 .phase.incompleta{color:#b04c45}.phase.incompleta i{background:#b04c45}
-.resp-row{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;margin-bottom:14px;align-items:stretch;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}.resp-row .rp-b{padding:6px 14px;border-left:1px solid var(--line);margin:2px 0}.resp-row .rp-b:first-child{border-left:0}.resp-row .rp-b small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#8a857c);font-weight:700;margin-bottom:3px}.resp-row .rp-p{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin-right:8px}.resp-row .rp-p i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#efe9df;font-size:10px;font-weight:700;color:#5a5348}.resp-row .rp-mod{align-self:center;margin:0 6px 0 8px}html,body{overflow-anchor:none}</style></head><body>
+.resp-row{display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;margin-bottom:14px;align-items:stretch;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}.resp-row .rp-b{padding:6px 14px;border-left:1px solid var(--line);margin:2px 0}.resp-row .rp-b:first-child{border-left:0}.resp-row .rp-b small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#8a857c);font-weight:700;margin-bottom:3px}.resp-row .rp-p{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;margin-right:8px}.resp-row .rp-p i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#efe9df;font-size:10px;font-weight:700;color:#5a5348}.resp-row .rp-mod{align-self:center;margin:0 6px 0 8px}html,body{overflow-anchor:none}
+/* intestazione commessa più compatta (titolare 30/11/2026: niente spazio perso) */
+.comm-top{margin-bottom:8px!important}
+.comm-top .phasebar{margin-bottom:6px;padding:10px 14px}
+.comm-top .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;gap:2px}
+.comm-top .tabs button{padding:5px 10px;font-size:13px;white-space:nowrap;flex:none}
+.comm-top .head{margin-bottom:8px}
+.dp-nav{margin-top:0;padding:4px 0 6px}
+body.scrolled .comm-top .tabs button{padding:4px 10px;font-size:13px}
+.dp-scroll td{padding-top:7px;padding-bottom:7px}
+</style></head><body>
 <div id="app"><div class="loading">Caricamento…</div></div>
 <dialog id="modal"></dialog>
 <div id="toast" role="status"></div>
