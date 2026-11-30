@@ -159,6 +159,12 @@ Per ogni richiesta:
 - **Logica** (titolare 26/11/2026): commessa = cantiere (es. 27 unità); ogni unità ha codice, quota sviluppatore, il suo
   design pack con gli item e il prezzo per l'acquirente. Quando l'acquirente aderisce l'unità diventa **"B27 · ROSSI MARIO"**
   (`unitaNome`) e parte la sua gestione: personalizzazione, nuove revisioni (rev. 2…) sul suo preventivo.
+- **Scheda dell'appartamento** (30/11/2026): clic sul codice → si apre in cima alla sezione Offerta per unità (`dpSel`,
+  `#dpUnita`) con il riquadro cliente (`dpClienteBox`): prima dell'adesione "Aderisce"; dopo, "B27 · CLIENTE", pack scelto e
+  l'elenco delle revisioni della personalizzazione (rev., stato, listino, differenziale, prezzo) con "Apri". Sotto restano i
+  prodotti del Design Pack di partenza. Nella personalizzazione le righe del pack ricordano il valore di partenza
+  (`listinoPack`, `qtaPack`, `scAcqPack`): se cambi listino o quantità di una voce (es. K1 + componenti = +5.000) il
+  differenziale si calcola da solo.
 - **Rate dell'acquirente separate per appartamento** (`rateUnita`, piano "Fornitura privati" 20/40/40): all'accettazione
   della personalizzazione ogni acquirente ha le sue rate, legate all'unità e intestate a lui (`dpCliente`, `dpSlot`).
   Eccezione voluta a "un solo piano per commessa". Una revisione accettata aggiorna le rate non fatturate; se una parte è
