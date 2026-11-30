@@ -2321,13 +2321,12 @@ async function pdfRigheCol(blob){const lib=await loadPdfJs();const doc=await lib
     lines.forEach(l=>{l.it.sort((a,b)=>a.x-b.x);const j=a=>a.map(t=>t.s).join(' ').replace(/\s+/g,' ').trim();out.push({L:j(l.it.filter(t=>t.x<W*0.6)),R:j(l.it.filter(t=>t.x>=W*0.6))})})}
   return out}
 function pcParse(lines){let cod='',sez='',cur=null,fine=false,pend='';const items=[];let mont=null;
-  lines.forEach(l=>{const all=(l.L+' '+l.R).trim();let m=all.match(/APPARTAMENTO\s+([A-Z0-9][\w.\-\/]*)/i);if(m&&!cod){cod=m[1];return}
+  lines.forEach(l=>{const coda=f=>{if(pend&&cur&&(f||/^[a-zà-ù0-9,(]/.test(pend))){cur.desc=(cur.desc+' '+pend).trim();pend=''}};const all=(l.L+' '+l.R).trim();let m=all.match(/APPARTAMENTO\s+([A-Z0-9][\w.\-\/]*)/i);if(m&&!cod){cod=m[1];return}
     if(/PREVENTIVO TOTALE/i.test(all)){fine=true;cur=null}
-    if(fine&&pend){coda();pend=''}
+    if(fine&&pend){coda(1);pend=''}
     if(fine){m=all.match(/Trasporto\s+e\s+Montaggio\s*€\s*([\d.,]+)/i);if(m)mont=numXl(m[1]);return}
     if(/^Descrizione Articolo$/i.test(all))return;
-    const coda=()=>{if(pend&&cur&&/^[a-zà-ù0-9,(]/.test(pend)){cur.desc=(cur.desc+' '+pend).trim();pend=''}};
-    if(!l.R&&l.L&&l.L===l.L.toUpperCase()&&/[A-Z]/.test(l.L)&&!/\d/.test(l.L)&&l.L.length<40){coda();sez=l.L;cur=null;pend='';return}
+    if(!l.R&&l.L&&l.L===l.L.toUpperCase()&&/[A-Z]/.test(l.L)&&!/\d/.test(l.L)&&l.L.length<40){coda(1);sez=l.L;cur=null;pend='';return}
     const tl=l.R.match(/Totale\s+Listino\s*€\s*([\d.,]+)/i),pb=l.R.match(/Prezzo\s+\w+[^€]*€\s*([\d.,]+)/i);
     if(tl){coda();cur={sez,desc:pend,listino:numXl(tl[1]),prezzo:null};pend='';items.push(cur)}
     if(l.L){if(cur&&cur.prezzo==null)cur.desc=(cur.desc+' '+l.L).trim();else pend=(pend+' '+l.L).trim()}
@@ -2345,6 +2344,8 @@ function pcApplica(c,u,P,brand){const k=dpK(c);c.dpAbaco=c.dpAbaco||[];const nd=
     /* cucina con dentro il pacchetto elettrodomestici, un solo prezzo: si divide con il prezzo noto del pacchetto */
     const m=v.cat==='Cucina'&&v.desc.match(/(incluso\s+)?pacchetto\s+(eldom|elettrodom)/i);
     if(m){const eDesc=v.desc.slice(m.index).replace(/^incluso\s+/i,'').trim(),cDesc=v.desc.slice(0,m.index).trim();const nd5=t=>nd(t).slice(0,28);
+      /* metodo preventivi: il prezzo della cucina resta quello del PDF; il pacchetto è una voce a parte compresa (0 €) */
+      if(c.dpModo==='preventivi'){voci.push({cat:'Cucina',desc:cDesc,listino:v.listino,prezzo:v.prezzo});voci.push({cat:'Elettrodomestici',desc:eDesc+' (compreso nel prezzo della cucina)',listino:0,prezzo:0,compreso:true});return}
       const TUTTI=[...c.dpAbaco,...unitaDi(c.id).flatMap(z=>(z.dp&&z.dp.righe)||[])];const kn=TUTTI.find(y=>y.cat==='Elettrodomestici'&&nd5(y.desc)===nd5(eDesc)&&+y.listino)||TUTTI.find(y=>y.cat==='Elettrodomestici'&&/pacchetto/i.test(y.desc)&&+y.listino);
       if(kn){const eL=r2(kn.listino/k),eP=r2(eL*(1-pct(kn.scAcq)));voci.push({cat:'Cucina',desc:cDesc,listino:r2(v.listino-eL),prezzo:v.prezzo!=null?r2(v.prezzo-eP):null});voci.push({cat:'Elettrodomestici',desc:eDesc,listino:eL,prezzo:eP,diviso:kn.codice});return}
       v.combinata=true}

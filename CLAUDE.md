@@ -155,7 +155,9 @@ Per ogni richiesta:
   "Prezzo Between € Y + IVA", più il trasporto e montaggio (`pdfRigheCol`, `pcParse`, `pcCat`: una voce che comincia con "Cucina" è sempre Cucina,
   anche se nomina forno o frigo; Elettrodomestici solo per pacchetti/elettrodomestici a sé).
   Se nella stessa cella ci sono cucina + pacchetto elettrodomestici con un solo prezzo, si divide in due prodotti
-  (Cucina + Elettrodomestici) usando il prezzo del pacchetto già presente nell'abaco. Le righe di descrizione sotto il
+  (Cucina + Elettrodomestici) usando il prezzo del pacchetto già presente nell'abaco. **Con il metodo preventivi no** (titolare 30/11/2026, P-01.01: il listino della cucina è quello del PDF, il totale è "No Elettrodomestici"):
+  la cucina tiene il prezzo del PDF e il pacchetto è una voce a 0 € "compreso nel prezzo della cucina". Le righe di descrizione dopo il prezzo
+  restano della voce anche se maiuscole quando dopo arriva una sezione o il totale. Le righe di descrizione sotto il
   prezzo che iniziano in minuscolo o con una cifra restano della voce sopra (`coda`). Trova l'unità (`normCod`:
   P-01.01 = P-1-01; codice = P (piano) + piano + codice dell'unità nel piano: P-1 = piano −1, PR = piano rialzato, P1/P2/P3 = piano 1/2/3
   si scrive col **punto** prima dell'unità (titolare 30/11/2026: P-1.01, PR.01, P2.05; `fmtCodUnita`, anche nell'import Excel);
