@@ -146,7 +146,10 @@ Per ogni richiesta:
 - **Preventivi PDF del brand** (Pensare Casa fa un PDF per appartamento): "Carica i preventivi PDF del brand" (`dpPdf`, anche
   molti file insieme) legge "APPARTAMENTO P-01.01", le sezioni e per ogni voce descrizione, "Totale Listino € X + IVA" e
   "Prezzo Between € Y + IVA", più il trasporto e montaggio (`pdfRigheCol`, `pcParse`, `pcCat`: una voce che comincia con "Cucina" è sempre Cucina,
-  anche se nomina forno o frigo; Elettrodomestici solo per pacchetti/elettrodomestici a sé). Trova l'unità (`normCod`:
+  anche se nomina forno o frigo; Elettrodomestici solo per pacchetti/elettrodomestici a sé).
+  Se nella stessa cella ci sono cucina + pacchetto elettrodomestici con un solo prezzo, si divide in due prodotti
+  (Cucina + Elettrodomestici) usando il prezzo del pacchetto già presente nell'abaco. Le righe di descrizione sotto il
+  prezzo che iniziano in minuscolo o con una cifra restano della voce sopra (`coda`). Trova l'unità (`normCod`:
   P-01.01 = P-1-01), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
   assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Lo sconto cliente va messo a mano.
 - Ogni appartamento ha il **suo pack** (`u.dp.righe`: categoria `CAT_DP`, brand, q.tà, listino, sconto d'acquisto dal brand,
