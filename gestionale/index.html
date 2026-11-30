@@ -2331,7 +2331,7 @@ function pcParse(lines){let cod='',sez='',cur=null,fine=false,pend='';const item
     if(pb&&cur&&cur.prezzo==null)cur.prezzo=numXl(pb[1])});
   return{cod,items:items.filter(x=>x.listino),mont}}
 function pcCat(sez,desc){const d=(desc||'').toLowerCase(),s=(sez||'').toLowerCase(),sd=s+' '+d;
-  if(/eldom|elettrodom|frigo|lavastov|forno|induzione/.test(d))return'Elettrodomestici';if(/cucina/.test(s)||/^cucina/.test(d))return'Cucina';if(/bagno/.test(sd))return'Mobile bagno';
+  if(/^cucina/.test(d))return'Cucina';if(/^(pacchetto|eldom|elettrodom)|eldom|pacchetto elettrodom/.test(d)||(/^(frigo|lavastov|forno|piano (a )?induzione|piano cottura|cappa)/.test(d)))return'Elettrodomestici';if(/cucina/.test(s))return'Cucina';if(/bagno/.test(sd))return'Mobile bagno';
   if(/divano/.test(sd))return'Divano';if(/^tavolo/.test(d))return'Tavolo';if(/sedi[ae]/.test(d))return'Sedie';if(/armadi/.test(d))return'Armadio';if(/^letto|\bletto\b/.test(d))return'Letto';
   if(/comodin/.test(d))return'Comodini';if(/madia|basi|mobile tv|living|soggiorno/.test(sd))return'Madia / mobile TV';return'Altro'}
 const normCod=x=>String(x||'').toUpperCase().replace(/\./g,'-').replace(/\s/g,'').replace(/(^|\D)0+(\d)/g,'$1$2');
