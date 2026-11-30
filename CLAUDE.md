@@ -164,8 +164,9 @@ Per ogni richiesta:
   il codice letto nel PDF resta in `u.dpFonte.cod` e si vede accanto all'unità), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
   assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Lo sconto cliente va messo a mano.
 - Ogni appartamento ha il **suo pack** (`u.dp.righe`: categoria `CAT_DP`, brand, q.tà, listino, sconto d'acquisto dal brand,
-  flag "Fissi", "Sc. cliente %" per riga → offerta calcolata `offA` se non scritta a mano); due offerte: **Full pack** (`u.dp.off`) e **Arredi fissi** (`u.dp.offFissi`). Importi **IVA inclusa**,
-  trasporto e montaggio compresi, come nel Design Pack presentato (`dpK`).
+  flag "Fissi", "Sc. cliente %" per riga → offerta calcolata `offA` se non scritta a mano); due offerte: **Full pack** (`u.dp.off`) e **Arredi fissi** (`u.dp.offFissi`). Importi salvati **IVA inclusa**,
+  trasporto e montaggio compresi, come nel Design Pack presentato (`dpK`). **A schermo tutto IVA esclusa con l'ivato sotto** (titolare 30/11/2026,
+  `ivaDue`); le caselle listino/offerta si scrivono + IVA (`data-iva`, il programma salva × 1,22).
 - **Quota dello sviluppatore** per unità (`u.dpQuota`, 2.000–3.000 €) **+ IVA**: BTWN la fattura allo sviluppatore come
   consulenza commerciale strategica (deciso 26/11/2026). **Al cliente = offerta − quota** (come nell'Excel
   "listino / offerta / offerta al cliente"). Unità, tipologie e quote si incollano dall'Excel (`dpImporta`: codice ·
