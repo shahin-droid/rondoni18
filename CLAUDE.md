@@ -137,6 +137,9 @@ Per ogni richiesta:
   (`c.dpMarg`, default 30%): per ogni prodotto "→ x%" = sconto cliente che dà il margine (`dpScTarget`), "Applica il margine
   target a tutti"; colonna Margine per prodotto (`dpMargProd`). La scheda "Tipologici" nel Design Pack si chiama
   "Tipologie appartamenti" (BILO/TRILO…): i prodotti tipo stanno nella sezione Prodotti.
+- **Prodotti dell'operazione** (30/11/2026): nell'Abaco i pulsanti ●/○ per categoria (`c.dpCatsOff`, `dpCatOff`) tolgono
+  o rimettono una categoria (es. niente tavolo e sedie): spenta = colonna nascosta e fuori da tutti i pack. Solo in alcuni
+  appartamenti = categoria accesa e "—" negli altri. Le categorie senza prodotti si creano da lì (+ Tavolo…).
 - **Preventivi PDF del brand** (Pensare Casa fa un PDF per appartamento): "Carica i preventivi PDF del brand" (`dpPdf`, anche
   molti file insieme) legge "APPARTAMENTO P-01.01", le sezioni e per ogni voce descrizione, "Totale Listino € X + IVA" e
   "Prezzo Between € Y + IVA", più il trasporto e montaggio (`pdfRigheCol`, `pcParse`, `pcCat`). Trova l'unità (`normCod`:
