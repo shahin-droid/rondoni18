@@ -167,6 +167,11 @@ Per ogni richiesta:
   flag "Fissi", "Sc. cliente %" per riga → offerta calcolata `offA` se non scritta a mano); due offerte: **Full pack** (`u.dp.off`) e **Arredi fissi** (`u.dp.offFissi`). Importi salvati **IVA inclusa**,
   trasporto e montaggio compresi, come nel Design Pack presentato (`dpK`). **A schermo tutto IVA esclusa con l'ivato sotto** (titolare 30/11/2026,
   `ivaDue`); le caselle listino/offerta si scrivono + IVA (`data-iva`, il programma salva × 1,22).
+- **Come si fa il prezzo** (titolare 30/11/2026): listino → sconto d'acquisto solo sui prodotti (non sul montaggio) → costo merce +
+  costo montaggio → **offerta = costo ÷ (1 − margine target)** (25, 28, 30 punti…, `dpScTarget` senza limite al listino: il cliente vede
+  solo il totale) → **al cliente = offerta − quota sviluppatore**, tutto + IVA (es. offerta 18 − quota 3 = 15; in `dpCalc` `cli = off − q×1,22`
+  perché gli importi sono salvati IVA inclusa). Riquadro "Come si arriva al prezzo" e pulsante "Offerta col margine x%" (`dpUnTarget`)
+  nella scheda dell'appartamento; "Applica il margine target a tutti" chiede se togliere le offerte scritte a mano.
 - **Quota dello sviluppatore** per unità (`u.dpQuota`, 2.000–3.000 €) **+ IVA**: BTWN la fattura allo sviluppatore come
   consulenza commerciale strategica (deciso 26/11/2026). **Al cliente = offerta − quota** (come nell'Excel
   "listino / offerta / offerta al cliente"). Unità, tipologie e quote si incollano dall'Excel (`dpImporta`: codice ·
