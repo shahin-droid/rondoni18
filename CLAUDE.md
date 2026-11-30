@@ -157,7 +157,8 @@ Per ogni richiesta:
   Se nella stessa cella ci sono cucina + pacchetto elettrodomestici con un solo prezzo, si divide in due prodotti
   (Cucina + Elettrodomestici) usando il prezzo del pacchetto già presente nell'abaco. Le righe di descrizione sotto il
   prezzo che iniziano in minuscolo o con una cifra restano della voce sopra (`coda`). Trova l'unità (`normCod`:
-  P-01.01 = P-1-01), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
+  P-01.01 = P-1-01; codice = P + piano + unità: P-1-01 = piano −1 unità 01, P1-01 = primo piano unità 01, PR = piano rialzato;
+  il codice letto nel PDF resta in `u.dpFonte.cod` e si vede accanto all'unità), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
   assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Lo sconto cliente va messo a mano.
 - Ogni appartamento ha il **suo pack** (`u.dp.righe`: categoria `CAT_DP`, brand, q.tà, listino, sconto d'acquisto dal brand,
   flag "Fissi", "Sc. cliente %" per riga → offerta calcolata `offA` se non scritta a mano); due offerte: **Full pack** (`u.dp.off`) e **Arredi fissi** (`u.dp.offFissi`). Importi **IVA inclusa**,
