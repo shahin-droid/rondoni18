@@ -59,7 +59,8 @@ Per ogni richiesta:
   menu e ingrandimenti. Le finestre si chiudono con Annulla o Salva.
 - L'intestazione della commessa resta visibile scorrendo (sticky, senza sfarfallio).
 - Nelle tabelle lunghe l'**intestazione delle colonne resta fissa** scorrendo (classe `dp-scroll`: tabella che scorre
-  dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento).
+  dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento);
+  anche la barra delle sezioni del Design Pack (`dp-nav`) resta fissa sotto l'intestazione della commessa.
 - Le fasi completate si chiudono (`details.fase-chiusa`); i binari arredi/varianti scorrono separati.
 
 ### Workflow
