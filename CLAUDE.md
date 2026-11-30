@@ -143,6 +143,13 @@ Per ogni richiesta:
 - **Prodotti dell'operazione** (30/11/2026): nell'Abaco i pulsanti ●/○ per categoria (`c.dpCatsOff`, `dpCatOff`) tolgono
   o rimettono una categoria (es. niente tavolo e sedie): spenta = colonna nascosta e fuori da tutti i pack. Solo in alcuni
   appartamenti = categoria accesa e "—" negli altri. Le categorie senza prodotti si creano da lì (+ Tavolo…).
+- **Due metodi per commessa** (`c.dpModo`, pulsante "Metodo" nella barra, deciso 30/11/2026): **prodotti + abaco** (sopra)
+  oppure **preventivo per appartamento** (`'preventivi'`): quando il brand manda un preventivo già fatto per ogni unità, senza
+  codici prodotto. Sezioni: 1 · Preventivi per unità (`dpPrevView`: caricati/mancanti, voci, listino, costo, offerta, margine;
+  "Applica il margine target a tutti" `dpPrevTarget`) → 2 · Offerta per unità. Il PDF scrive le voci dell'unità (`u.dp.righe`,
+  ricaricando restano gli sconti cliente sulle voci uguali). Passando al metodo preventivi i prodotti agganciati diventano
+  voci delle unità. Branda Castiglioni usa il metodo preventivi. Sul montaggio il margine target può dare uno sconto negativo
+  (= ricarico sul costo).
 - **Preventivi PDF del brand** (Pensare Casa fa un PDF per appartamento): "Carica i preventivi PDF del brand" (`dpPdf`, anche
   molti file insieme) legge "APPARTAMENTO P-01.01", le sezioni e per ogni voce descrizione, "Totale Listino € X + IVA" e
   "Prezzo Between € Y + IVA", più il trasporto e montaggio (`pdfRigheCol`, `pcParse`, `pcCat`: una voce che comincia con "Cucina" è sempre Cucina,
