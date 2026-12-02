@@ -62,6 +62,9 @@ Per ogni richiesta:
 - Le fasi completate si chiudono (`details.fase-chiusa`); i binari arredi/varianti scorrono separati.
 
 ### Workflow
+- **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
+  più avanti" (`ui.attAvanti`, titolare 02/12/2026) apre la sezione "Più avanti" per portarsi avanti con il lavoro. I **to-do** (`S.todo`) sono
+  promemoria liberi (a mano, ripetuti, avvisi); le attività si calcolano dal workflow e spariscono facendo il passaggio.
 - Il workflow è una **catena rigida di to-do con promemoria**: niente deve essere dimenticato.
 - Una fase è **verde solo se tutti i passaggi obbligatori sono fatti**, altrimenti rossa.
   Il contatore conta solo i passaggi obbligatori (flag `1` = facoltativo).
