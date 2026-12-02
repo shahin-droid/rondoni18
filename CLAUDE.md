@@ -343,6 +343,9 @@ Per ogni richiesta:
 - Passaggi: `wfSteps`, `STEP_DOPO` (catena), `STEP_AZIONE` (pulsante), `STEP_PAG`, `STEP_DOC`,
   `autoPassi` (spunte automatiche da rate, documenti, ordini), `avanzaAuto`.
 - Microsoft 365 (Outlook, calendario, Teams, SharePoint) e Fireflies via connettori di Claude (`m365(...)`).
+- **Agenda + Outlook** (titolare 02/12/2026): l'Agenda mostra anche gli appuntamenti del calendario Outlook di chi è collegato
+  (`caricaOutlook`, `outlook_calendar_search`, 60 giorni avanti o indietro), in grigio con l'etichetta "Outlook", solo lettura, non salvati
+  nell'archivio; quelli già presenti nel gestionale (stesso giorno e titolo) non si ripetono. Interruttore "Mostra anche il mio calendario Outlook".
 
 ## Dove vive il gestionale (dal 24/11/2026)
 

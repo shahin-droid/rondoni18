@@ -1349,13 +1349,27 @@ function icsEvento(e){const c=commessa(e.commessaId);const p2=x=>String(x).padSt
 /* ---------- Agenda ---------- */
 const stripe={Rilievo:'blue',Montaggio:'amber',Consegna:'amber',Scadenza:'red'};
 function eventoRow(e,showDate){const c=commessa(e.commessaId);return`<div class="agenda-item ${e.fatto?'done':''}"><div class="agenda-time">${showDate?`<span class="subtle" style="font-weight:500">${fd(e.data)}</span><br>`:''}${e.ora||'—'}</div><div class="agenda-stripe ${stripe[e.tipo]||''}"></div><div class="agenda-content"><b>${esc(e.titolo)}</b><small>${esc(e.tipo)}${c?' · '+esc(c.nome):''}${e.luogo?' · '+esc(e.luogo):''}${!showDate&&daysTo(e.data)>0?' · '+fd(e.data):''}${!showDate&&daysTo(e.data)===0?' · oggi':''}</small></div><div class="actions"><button class="icon-btn" title="Aggiungi al calendario di Outlook" data-act="ics" data-id="${e.id}">${ic('cal')}</button><button class="icon-btn" title="${e.fatto?'Riapri':'Segna fatto'}" data-act="toggleEvento" data-id="${e.id}">${ic('check')}</button><button class="icon-btn" title="Modifica" data-act="editEvento" data-id="${e.id}">${ic('edit')}</button></div></div>`}
+/* appuntamenti del calendario Outlook di chi è collegato: si leggono e si mostrano in agenda (in grigio, "Outlook"), non si salvano nel gestionale */
+const OUTL={key:'',ev:null,err:'',busy:false};
+function outlookDt(x){if(!x||!x.dateTime)return null;let s=String(x.dateTime);if(/utc/i.test(x.timeZone||'')&&!/[zZ]|[+-]\d\d:\d\d$/.test(s))s=s.replace(/\.\d+$/,'')+'Z';const d=new Date(s);return isNaN(d)?null:d}
+async function caricaOutlook(forza){const past=!!ui.agendaPast;const t=new Date();const da=new Date(t),a=new Date(t);if(past)da.setDate(da.getDate()-60);else a.setDate(a.getDate()+60);const key=(past?'p':'f')+iso(t);
+  if(OUTL.busy||(!forza&&OUTL.key===key&&(OUTL.ev||OUTL.err)))return;if(!MCP){OUTL.key=key;OUTL.err='Outlook non collegato: collega Microsoft 365 in Impostazioni › Connettori';return}
+  OUTL.busy=true;OUTL.key=key;OUTL.err='';const out=[];
+  try{for(let off=0;off<200;off+=25){const r=await MCP.callTool(M365,'outlook_calendar_search',{query:'*',afterDateTime:da.toISOString(),beforeDateTime:a.toISOString(),limit:25,offset:off,order:'oldest'});const ev=trovaEventiMcp(r,[]);
+      ev.forEach(e=>{const s0=outlookDt(e.start),s1=outlookDt(e.end);if(!s0)return;const loc=e.location&&(e.location.displayName||e.location)||'';out.push({id:'o_'+(e.id||s0.getTime()+(e.subject||'')),data:iso(s0),ora:e.isAllDay?'':String(s0.getHours()).padStart(2,'0')+':'+String(s0.getMinutes()).padStart(2,'0'),fine:s1&&!e.isAllDay?String(s1.getHours()).padStart(2,'0')+':'+String(s1.getMinutes()).padStart(2,'0'):'',titolo:e.subject||'Impegno',luogo:typeof loc==='string'?loc:'',link:e.webLink||'',tuttoGiorno:!!e.isAllDay})});
+      if(ev.length<25||!/nextOffset/.test(JSON.stringify(r)))break}OUTL.ev=out}catch(e){OUTL.ev=null;OUTL.err=erroreMcp(e)}
+  OUTL.busy=false;if(location.hash.startsWith('#/agenda')){render.keepScroll=true;render()}}
+function outlookRow(o){return`<div class="agenda-item"><div class="agenda-time">${o.tuttoGiorno?'tutto il giorno':esc(o.ora)}${o.fine?`<br><span class="subtle" style="font-weight:400">${esc(o.fine)}</span>`:''}</div><div class="agenda-stripe" style="background:#9aa4b2"></div><div class="agenda-content"><b>${esc(o.titolo)}</b><small><span class="tag gray" style="padding:1px 6px">Outlook</span>${o.luogo?' · '+esc(o.luogo):''}</small></div><div class="actions">${o.link?`<a class="icon-btn" href="${esc(o.link)}" target="_blank" rel="noopener" title="Apri in Outlook">${ic('arrow')}</a>`:''}</div></div>`}
 function vAgenda(){
-  const t=today();
+  const t=today();if(ui.agendaOutlook!==false)setTimeout(()=>caricaOutlook(false),0);
+  const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const mie=S.eventi.map(e=>e.data+'|'+norm(e.titolo));
+  const OL=ui.agendaOutlook===false?[]:(OUTL.ev||[]).filter(o=>(ui.agendaPast?o.data<t:o.data>=t)&&!mie.some(k=>k.startsWith(o.data+'|')&&(norm(o.titolo).includes(k.split('|')[1])||k.split('|')[1].includes(norm(o.titolo)))&&k.split('|')[1]));
   const list=S.eventi.filter(e=>ui.agendaPast?e.data<t:e.data>=t).sort((a,b)=>ui.agendaPast?(b.data+b.ora).localeCompare(a.data+a.ora):(a.data+a.ora).localeCompare(b.data+b.ora));
-  const days={};list.forEach(e=>(days[e.data]=days[e.data]||[]).push(e));
+  const days={};list.forEach(e=>(days[e.data]=days[e.data]||[]).push(e));OL.forEach(o=>(days[o.data]=days[o.data]||[]).push({...o,outlook:1}));
+  const dk=Object.keys(days).sort((a,b)=>ui.agendaPast?b.localeCompare(a):a.localeCompare(b));dk.forEach(d=>days[d].sort((a,b)=>(a.ora||'').localeCompare(b.ora||'')));
   return`<div class="head"><div><div class="eyebrow">Calendario operativo</div><h1>Agenda</h1><p>Rilievi, sopralluoghi, montaggi, consegne e incontri.</p></div><button class="primary" data-act="newEvento">${ic('plus')}Appuntamento</button></div>
-  <div class="toolbar"><div class="seg"><button class="${!ui.agendaPast?'active':''}" data-act="agendaPast" data-v="0">Prossimi</button><button class="${ui.agendaPast?'active':''}" data-act="agendaPast" data-v="1">Passati</button></div></div>
-  <div class="panel">${Object.keys(days).length?Object.entries(days).map(([d,es])=>`<div class="agenda-day">${d===t?'Oggi · ':daysTo(d)===1?'Domani · ':''}${fdLong(d)}</div>${es.map(e=>eventoRow(e)).join('')}`).join(''):empty('cal','Nessun appuntamento','')}</div>`;
+  <div class="toolbar"><div class="seg"><button class="${!ui.agendaPast?'active':''}" data-act="agendaPast" data-v="0">Prossimi</button><button class="${ui.agendaPast?'active':''}" data-act="agendaPast" data-v="1">Passati</button></div><label class="check-row" style="margin-left:12px"><input type="checkbox" data-change="agendaOutlook" ${ui.agendaOutlook!==false?'checked':''}> Mostra anche il mio calendario Outlook</label>${ui.agendaOutlook!==false?`<button class="small ghost" data-act="agendaOutlookAgg">${OUTL.busy?'Leggo Outlook…':'Aggiorna da Outlook'}</button><span class="subtle" style="font-size:12px">${OUTL.err?esc(OUTL.err):OUTL.ev?OL.length+' da Outlook nei '+(ui.agendaPast?'60 giorni passati':'prossimi 60 giorni'):''}</span>`:''}</div>
+  <div class="panel">${dk.length?dk.map(d=>`<div class="agenda-day">${d===t?'Oggi · ':daysTo(d)===1?'Domani · ':''}${fdLong(d)}</div>${days[d].map(e=>e.outlook?outlookRow(e):eventoRow(e)).join('')}`).join(''):empty('cal','Nessun appuntamento','')}</div>`;
 }
 
 /* ---------- Economia ---------- */
@@ -3052,6 +3066,7 @@ const A={
   logout:()=>{localStorage.removeItem(SESSION);location.hash='';render()},
   mode:d=>{ui.commesseMode=d.m;render()},
   agendaPast:d=>{ui.agendaPast=d.v==='1';render()},
+  agendaOutlookAgg:()=>{caricaOutlook(true);render.keepScroll=true;render()},
   rateFiltro:d=>{ui.rateFiltro=d.v;render()},
   cliFiltro:d=>{ui.cliFiltro=d.v;ui.cliTipo='';render.keepScroll=true;render()},
   newCommessa:()=>wizardCommessa(),editCommessa:d=>wizardCommessa(commessa(d.id)),
@@ -3509,6 +3524,7 @@ document.addEventListener('change',e=>{
   if(d.change==='docTipoUp'){ui.docTipo=t.value;return}
   if(d.change==='docRinomina'){const c=commessa(d.id),f=c.files[+d.i];if(!t.value)return;const nome=nomeDoc(c,t.value,f.nome);f.nome=nome;f.tipo=t.value;const F=f.fileId&&FILES.get(f.fileId);if(F){F.name=nome;idbTx('readwrite',st=>st.put({id:f.fileId,name:nome,type:F.type,size:F.size,blob:F.blob}))}save();render.keepScroll=true;render();toast('Rinominato: '+nome);return}
   if(d.change==='fatCommessa'){const f=byId('fatture',d.id);if(f){f.commessaId=t.value;save();toast('Fattura collegata alla commessa')}return}
+  if(d.change==='agendaOutlook'){ui.agendaOutlook=t.checked;render.keepScroll=true;render();return}
   if(d.change==='fatQ'){ui.fatQ=t.value;render.keepScroll=true;render();return}
   if(d.change==='servPerc'){const p=byId('preventivi',d.id);p.servPerc=t.value===''?null:+t.value;save();render.keepScroll=true;render();return}
   if(d.change==='scDiff'){const p=byId('preventivi',d.id);p.scDiff=t.value===''?null:+t.value;save();render.keepScroll=true;render();return}
