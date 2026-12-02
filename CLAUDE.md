@@ -249,8 +249,8 @@ Per ogni richiesta:
   non scade prima della data prevista. Primo uso: cantiere Blossom (rilevabile dal 10/01/2027).
 
 ### Banca
-- Estratto conto (PDF Banco BPM o CSV dell'home banking) caricato in **Economia** → `movimentiDaTesto` /
-  `movimentiDaCsv` → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
+- Estratto conto (PDF Banco BPM, CSV dell'home banking o **Excel .xlsx**: Banco BPM "Saldo e Movimenti" non dà il CSV) caricato
+  in **Economia**, anche più file insieme → `movimentiDaFile` (`movimentiDaTesto` / `movimentiDaCsv` / `movimentiDaXlsx`, il .xls vecchio no) → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
   `formBanca`: **propone, l'amministratore conferma** (mai incassi automatici). Movimenti in `S.banca`
   (abbinato / ignorato / da abbinare). Mai committare estratti conto o dati bancari veri.
 
