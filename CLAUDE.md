@@ -77,6 +77,8 @@ Per ogni richiesta:
   Verbale senza difetti → firma → Finito. Dopo Finito le segnalazioni sono **ticket post-vendita**
   (garanzia 24 mesi), la commessa non torna indietro.
 - Il capitolato si chiede solo se arriva dal cantiere.
+- Una commessa **Chiusa** (lavoro finito) con rate non ancora incassate resta nel filtro "Attive" dell'elenco commesse (`soldiAperti`)
+  finché non è tutto incassato (titolare 02/12/2026).
 - Tempi dei to-do (`SLA_STEP_DEF`, decisi dal titolare il 25/11/2026; modificabili in Impostazioni › Scadenze dei to-do):
   merce in arrivo **8-9 settimane** ("È arrivata la merce?" 60 gg dall'invio o data di arrivo della conferma);
   **conferma d'ordine da ricevere 5 gg** dall'invio (`CONF_RIC_GG`), poi **verifica 2 gg** (`CONF_VER_GG`, data `o.confIl`);

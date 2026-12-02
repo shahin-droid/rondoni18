@@ -787,10 +787,12 @@ function vDashboard(){setTimeout(()=>{if(location.hash.replace('#/','').split('/
 }
 
 /* ---------- Commesse ---------- */
+/* lavoro chiuso ma con rate non ancora incassate: resta tra le commesse attive finché non è tutto incassato */
+const soldiAperti=c=>S.rate.some(r=>r.commessaId===c.id&&r.stato!=='Incassata'&&+r.importo>0);
 function vCommesse(){
   const q=ui.q.toLowerCase();
   let list=S.commesse.filter(c=>{
-    if(ui.filtroStato==='Attive'&&!['Contatto','Attiva','Pipeline','Sospesa'].includes(c.stato))return false;
+    if(ui.filtroStato==='Attive'&&!['Contatto','Attiva','Pipeline','Sospesa'].includes(c.stato)&&!(c.stato==='Chiusa'&&soldiAperti(c)))return false;
     if(!['Attive','Tutte'].includes(ui.filtroStato)&&c.stato!==ui.filtroStato)return false;
     if(ui.filtroStato==='Tutte'&&c.stato==='Archiviata')return false;
     const cl=cliente(c.clienteId);
