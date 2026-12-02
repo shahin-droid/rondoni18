@@ -271,6 +271,8 @@ Per ogni richiesta:
 - **Incasso della fattura emessa** (titolare 02/12/2026): colonna "Incasso" nell'elenco Fatture emesse (`incassoFatt`): incassata se le rate
   collegate sono incassate, oppure segnata a mano con "Segna incassata" (`formIncassoFatt`, `f.incasso` = data, come: bonifico,
   **compensazione**, contanti, carta, altro conto; nota). Serve per i pagamenti senza bonifico abbinabile (es. MO1950 compensa le partite).
+  Una fattura annullata da una nota di credito dello stesso cliente e importo (stesso anno, NC successiva) si vede "Annullata · nota di credito n." (`ncAnnulla`;
+  una NC annulla una sola fattura, la più recente non incassata).
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
