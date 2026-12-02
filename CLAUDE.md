@@ -270,6 +270,15 @@ Per ogni richiesta:
   anagrafiche clienti/fornitori/prodotti. Dentro il programma non c'è un canale per l'assistenza:
   la richiesta API a Wolters Kluwer va via mail (bozza in Outlook).
 - Sempre: propone, l'amministratore conferma. Mai fatture vere nel repository (test con XML sintetici).
+- **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
+  (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
+  "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
+  entrano in "Pagamenti da fare ai fornitori" (`scadenzeFattRic`, "Addebitata" = `pagatoFR`).
+- **Service per rivenditore** (titolare 02/12/2026): merce comprata con il nostro sconto per un rivenditore (oggi **MO1950**, `rivService`)
+  e **rifatturata solo al costo, a vista fattura**. Collegando la fattura del fornitore a "Service per rivenditore" nasce il riaddebito
+  (`f.service`, `f.riaddebito`: Da fatturare → "Dati fattura" da copiare in Fattura SMART + numero/data → Fatturata → "Incassata" confermata a mano).
+  Riquadro "Service per rivenditore · MO1950" (`serviceRivPanel`); avvisi all'amministratore: fattura da emettere, e rivenditore che non ha
+  pagato a 5 giorni da una RiBa. Non entra nei costi o margini delle commesse.
 
 ### To-do ripetuti
 - "+ To-do" → "Ripeti" ogni settimana (giorno) o ogni mese (1-28); modelli in `S.ricorrenti`, generati da
