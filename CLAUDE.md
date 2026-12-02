@@ -268,6 +268,9 @@ Per ogni richiesta:
   anagrafiche clienti/fornitori/prodotti. Dentro il programma non c'è un canale per l'assistenza:
   la richiesta API a Wolters Kluwer va via mail (bozza in Outlook).
 - Sempre: propone, l'amministratore conferma. Mai fatture vere nel repository (test con XML sintetici).
+- **Incasso della fattura emessa** (titolare 02/12/2026): colonna "Incasso" nell'elenco Fatture emesse (`incassoFatt`): incassata se le rate
+  collegate sono incassate, oppure segnata a mano con "Segna incassata" (`formIncassoFatt`, `f.incasso` = data, come: bonifico,
+  **compensazione**, contanti, carta, altro conto; nota). Serve per i pagamenti senza bonifico abbinabile (es. MO1950 compensa le partite).
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
