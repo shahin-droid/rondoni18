@@ -951,7 +951,21 @@ const fatturatoCliente=(id,dal)=>fattureDi(id).filter(f=>!dal||+f.data.slice(0,4
 /* ---------- Fattura SMART: fatture emesse e ricevute (XML, XML firmato .p7m, Excel) ---------- */
 const PIVA_BTWN=()=>String((S.azienda||{}).piva||'08284490961').replace(/^IT/i,'').trim();
 const SDI_KO=/scartat|mancata consegna|rifiutat/i;
-function xmlDaBuffer(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
+/* .p7m: legge la busta firmata (DER o BER a lunghezza indefinita, anche in base64) e ricompone il contenuto dai pezzi */
+function p7mContenuto(u){try{
+  const tlv=p=>{const tag=u[p];let q=p+1,l=u[q++];if(l===0x80)return{tag,hs:q,len:-1};if(l&0x80){const n=l&0x7f;l=0;for(let k=0;k<n;k++)l=l*256+u[q++]}return{tag,hs:q,len:l}};
+  const fine=(p)=>{const t=tlv(p);if(t.len>=0)return t.hs+t.len;let q=t.hs;while(!(u[q]===0&&u[q+1]===0))q=fine(q);return q+2};
+  const ottetti=(p,out)=>{const t=tlv(p);if(t.tag===0x04){if(t.len>=0){out.push(u.subarray(t.hs,t.hs+t.len));return}}
+    if(t.tag&0x20){const e=t.len>=0?t.hs+t.len:Infinity;let q=t.hs;while(q<e&&q<u.length){if(t.len<0&&u[q]===0&&u[q+1]===0)break;ottetti(q,out);q=fine(q)}}};
+  const oid=[0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x07,0x01];
+  for(let i=0;i<u.length-oid.length;i++){let ok=true;for(let k=0;k<oid.length;k++)if(u[i+k]!==oid[k]){ok=false;break}if(!ok)continue;
+    const p=i+oid.length;if(u[p]!==0xa0)continue;const out=[];ottetti(tlv(p).hs,out);const n=out.reduce((a,x)=>a+x.length,0);if(!n)continue;
+    const r=new Uint8Array(n);let o=0;out.forEach(x=>{r.set(x,o);o+=x.length});return new TextDecoder('utf-8').decode(r)}
+}catch(e){}return''}
+function xmlDaBuffer(buf){let u=new Uint8Array(buf);
+  {let h='';for(let i=0;i<Math.min(u.length,64);i++)h+=String.fromCharCode(u[i]);if(/^\s*MI[A-Za-z0-9+\/]/.test(h)){try{const t=new TextDecoder('ascii').decode(u).replace(/-----[^-]+-----/g,'').replace(/\s+/g,'');const bin=atob(t);const v=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i);u=v}catch(e){}}}
+  {const c=p7mContenuto(u);if(/<([\w]+:)?FatturaElettronica[\s>]/.test(c)&&/<\/([\w]+:)?FatturaElettronica>/.test(c)){const a=c.search(/<\?xml|<([\w]+:)?FatturaElettronica[\s>]/);return c.slice(Math.max(0,a))}}
+  let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
   const a=s.search(/<\?xml|<([\w]+:)?FatturaElettronica[\s>]/);const ends=[...s.matchAll(/<\/([\w]+:)?FatturaElettronica>/g)];if(a<0||!ends.length)return'';const e=ends[ends.length-1];
   let x=s.slice(a,e.index+e[0].length).replace(/\x04\x82[\s\S]{2}/g,'').replace(/\x04\x81[\s\S]/g,'');const b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i)&255;return new TextDecoder('utf-8').decode(b)}
 function fattureDaXmlFull(txt){const doc=new DOMParser().parseFromString(txt,'application/xml');const T=(el,t)=>el?[...el.getElementsByTagNameNS('*',t)]:[];const q=(el,t)=>{const x=T(el,t)[0];return x?x.textContent.trim():''};
