@@ -34,10 +34,8 @@ Per ogni richiesta:
    Dentro Claude `confirm()` e `alert()` non funzionano: nei test forza
    `window.confirm=()=>true` per simulare l'ambiente reale.
 3. Commit (con le righe di attribuzione) e push **direttamente su `main`** (deciso dal titolare il 24/11/2026).
-4. Pubblica le due versioni dell'artifact:
-   - **prova** (dati di esempio, per provare);
-   - **ufficiale** (archivio condiviso con il team, capability `db`).
-   Si prova prima, si pubblica su entrambe.
+4. Pubblica **solo la versione ufficiale** (archivio condiviso con il team, capability `db`). Dal 02/12/2026 il titolare
+   non usa più la versione **prova**: non si ripubblica. Le prove si fanno in locale con Playwright prima di pubblicare.
 5. Rispondi **nel thread del commento** (non in chat); in chat una riga sola.
 6. Niente pull request se non richieste.
 
