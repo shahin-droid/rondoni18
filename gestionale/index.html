@@ -783,7 +783,9 @@ function vDashboard(){setTimeout(()=>{if(location.hash.replace('#/','').split('/
     ${al.length?(ui.allAl?al:al.slice(0,9)).map(a=>`<div class="alert-row" data-act="nav" data-h="${a.go}"><div class="alert-icon ${a.sev===3?'red':a.sev===1?'blue':''}">${ic(a.icon)}</div><div class="text"><b>${esc(a.t)}</b><small>${esc(a.s)}</small></div></div>`).join('')+(al.length>9?`<div style="padding:10px 22px;border-top:1px solid var(--line)"><button class="small ghost" data-act="toggleAl">${ui.allAl?'Mostra meno':'Mostra tutti (altri '+(al.length-9)+')'}</button></div>`:''):empty('check','Tutto in ordine','Nessuna scadenza critica.')}
     </div>
     <div class="panel"><div class="panel-head"><h2>Prossimi 14 giorni</h2><button class="small" data-act="nav" data-h="#/agenda">Agenda</button></div>
-    ${ev.length?ev.map(eventoRow).join(''):empty('cal','Nessun appuntamento','')}
+    ${(()=>{if(ui.agendaOutlook!==false)setTimeout(()=>caricaOutlook(false),0);const t0=today();const ol=ui.agendaOutlook===false?[]:(OUTL.ev||[]).filter(o=>o.data>=t0&&daysTo(o.data)<=14&&!outlookDoppio(o)).map(o=>({...o,outlook:1}));
+      const tutti=[...ev,...ol].sort((a,b)=>(a.data+(a.ora||'')).localeCompare(b.data+(b.ora||''))).slice(0,10);
+      return tutti.length?tutti.map(e=>e.outlook?outlookRow({...e,ora:(daysTo(e.data)===0?'oggi ':fd(e.data).slice(0,6)+' ')+(e.tuttoGiorno?'':e.ora),tuttoGiorno:false,fine:''}):eventoRow(e)).join(''):empty('cal','Nessun appuntamento',OUTL.err?esc(OUTL.err):OUTL.busy?'Leggo il calendario Outlook…':'')})()}
     </div>
   </div></div>
   <div class="cards">
@@ -1221,7 +1223,7 @@ async function emlFile({to,subject,body,attachments=[]}){
   for(const a of attachments){const data=(await blobToDataURL(a.blob)).split(',')[1];const fn=encodeURIComponent(a.name);m+=`--${bd}\r\nContent-Type: ${a.type||'application/octet-stream'}; name="=?UTF-8?B?${b64utf8(a.name)}?="\r\nContent-Disposition: attachment; filename*=UTF-8''${fn}\r\nContent-Transfer-Encoding: base64\r\n\r\n${wrap76(data)}`}
   return m+`--${bd}--\r\n`;
 }
-let MCP=null;setTimeout(async()=>{try{if(window.claude&&claude.use)MCP=await claude.use('mcp')}catch(e){}},0);
+let MCP=null;setTimeout(async()=>{try{if(window.claude&&claude.use)MCP=await claude.use('mcp')}catch(e){}if(MCP&&typeof OUTL!=='undefined'){OUTL.key='';OUTL.err='';const h=location.hash.replace('#/','').split('/')[0];if(h===''||h==='dashboard'||h==='agenda'){render.keepScroll=true;render()}}},0);
 const M365='Microsoft 365';
 const erroreMcp=e=>{const c=e&&e.code;return c==='server_not_connected'||c==='server_not_found'?'Microsoft 365 non è collegato: aggiungilo in claude.ai › Impostazioni › Connettori':c==='needs_reauth'?'Il collegamento a Microsoft 365 è scaduto: ricollegalo in claude.ai › Impostazioni › Connettori':c==='selection_required'?'Hai più collegamenti Microsoft 365: scegli quale usare quando Claude te lo chiede':c==='not_in_manifest'||c==='approval_required'||c==='consent_required'?'Serve il tuo permesso: consenti a questa pagina di usare Outlook quando Claude te lo chiede':c==='blocked_by_policy'?'La tua organizzazione non permette questa operazione su Outlook':c==='tool_error'?'Outlook ha rifiutato la mail: '+String(e.message||'').slice(0,160):c==='server_unavailable'?'Outlook non risponde: riprova tra poco (controlla prima in Bozze che la mail non sia già stata creata)':'Outlook non raggiungibile ('+(c||'errore')+')'};
 
@@ -1352,13 +1354,15 @@ function eventoRow(e,showDate){const c=commessa(e.commessaId);return`<div class=
 /* appuntamenti del calendario Outlook di chi è collegato: si leggono e si mostrano in agenda (in grigio, "Outlook"), non si salvano nel gestionale */
 const OUTL={key:'',ev:null,err:'',busy:false};
 function outlookDt(x){if(!x||!x.dateTime)return null;let s=String(x.dateTime).replace(/(\.\d{3})\d+/,'$1');if(/utc/i.test(x.timeZone||'')&&!/[zZ]|[+-]\d\d:\d\d$/.test(s))s=s.replace(/\.\d+$/,'')+'Z';const d=new Date(s);return isNaN(d)?null:d}
-async function caricaOutlook(forza){const past=!!ui.agendaPast;const t=new Date();const da=new Date(t),a=new Date(t);if(past)da.setDate(da.getDate()-60);else a.setDate(a.getDate()+60);const key=(past?'p':'f')+iso(t);
-  if(OUTL.busy||(!forza&&OUTL.key===key&&(OUTL.ev||OUTL.err)))return;if(!MCP){OUTL.key=key;OUTL.err='Outlook non collegato: collega Microsoft 365 in Impostazioni › Connettori';return}
+async function caricaOutlook(forza){const past=location.hash.startsWith('#/agenda')&&!!ui.agendaPast;const t=new Date();const da=new Date(t),a=new Date(t);if(past)da.setDate(da.getDate()-60);else a.setDate(a.getDate()+60);const key=(past?'p':'f')+iso(t);
+  if(OUTL.busy||(!forza&&OUTL.key===key&&(OUTL.ev||OUTL.err)))return;if(!MCP){OUTL.key='';OUTL.err='Outlook non collegato: collega Microsoft 365 in Impostazioni › Connettori';return}
   OUTL.busy=true;OUTL.key=key;OUTL.err='';const out=[];
   try{for(let off=0;off<200;off+=25){const r=await MCP.callTool(M365,'outlook_calendar_search',{query:'*',afterDateTime:da.toISOString(),beforeDateTime:a.toISOString(),limit:25,offset:off,order:'oldest'});const ev=trovaEventiMcp(r,[]);
       ev.forEach(e=>{const s0=outlookDt(e.start),s1=outlookDt(e.end);if(!s0)return;const loc=e.location&&(e.location.displayName||e.location)||'';out.push({id:'o_'+(e.id||s0.getTime()+(e.subject||'')),data:iso(s0),ora:e.isAllDay?'':String(s0.getHours()).padStart(2,'0')+':'+String(s0.getMinutes()).padStart(2,'0'),fine:s1&&!e.isAllDay?String(s1.getHours()).padStart(2,'0')+':'+String(s1.getMinutes()).padStart(2,'0'):'',titolo:e.subject||'Impegno',luogo:typeof loc==='string'?loc:'',link:e.webLink||'',tuttoGiorno:!!e.isAllDay})});
       if(ev.length<25||!/nextOffset/.test(JSON.stringify(r)))break}OUTL.ev=out}catch(e){OUTL.ev=null;OUTL.err=erroreMcp(e)}
-  OUTL.busy=false;if(location.hash.startsWith('#/agenda')){render.keepScroll=true;render()}}
+  OUTL.busy=false;const h=location.hash.replace('#/','').split('/')[0];if(h==='agenda'||h===''||h==='dashboard'){render.keepScroll=true;render()}}
+/* un appuntamento di Outlook già presente nel gestionale (stesso giorno, titolo simile) non si mostra due volte */
+function outlookDoppio(o){const n=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const a=n(o.titolo);return S.eventi.some(e=>e.data===o.data&&n(e.titolo)&&(a.includes(n(e.titolo))||n(e.titolo).includes(a)))}
 function outlookRow(o){return`<div class="agenda-item"><div class="agenda-time">${o.tuttoGiorno?'tutto il giorno':esc(o.ora)}${o.fine?`<br><span class="subtle" style="font-weight:400">${esc(o.fine)}</span>`:''}</div><div class="agenda-stripe" style="background:#9aa4b2"></div><div class="agenda-content"><b>${esc(o.titolo)}</b><small><span class="tag gray" style="padding:1px 6px">Outlook</span>${o.luogo?' · '+esc(o.luogo):''}</small></div><div class="actions">${o.link?`<a class="icon-btn" href="${esc(o.link)}" target="_blank" rel="noopener" title="Apri in Outlook">${ic('arrow')}</a>`:''}</div></div>`}
 function vAgenda(){
   const t=today();if(ui.agendaOutlook!==false)setTimeout(()=>caricaOutlook(false),0);
