@@ -225,6 +225,10 @@ Per ogni richiesta:
 - **Tronco comune** (capo commessa): primo contatto → **incarico unico** (un contratto con i servizi
   scelti: Home Book, varianti o entrambi; una fattura con le righe; se una parte la paga un altro,
   fattura separata a lui) → **documenti della casa richiesti una volta sola**.
+- **Contratti separati** (titolare 03/12/2026, privati e clienti di cantiere): in Configura › Condizioni "Come si firmano i servizi"
+  (`c.contratti`: '' = incarico unico, 'separati'). Con 'separati' la fase `homebook` si chiama "Incarichi BTWN" e ha per ogni servizio
+  contratto, firma e incasso: Home Book `hb_invio/hb_firma/hb_pagato` (rata `hb`), varianti `var_acc_invio/var_accordo/var_pagato`
+  (rata `varianti`, `pagTr(k,c)`). Il contratto arredi resta sempre a parte.
 - **DWG nel privato**: spesso non c'è sviluppatore né impresa. Fonte da scegliere: cliente, architetto
   del cliente, impresa, studio di progettazione, oppure **non esiste → rilievo dello stato di fatto**.
 - **Punti d'incontro flessibili** (brief, presentazione, sopralluogo): insieme di default se entrambi
