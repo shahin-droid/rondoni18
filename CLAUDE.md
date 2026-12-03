@@ -328,6 +328,10 @@ Per ogni richiesta:
 - **Costi fissi senza fattura** (`S.costiFissi`: descrizione, categoria, € al mese, dal/al) contano nei mesi già passati.
 - **Conto economico BTWN** in Economia (`contoEconomicoPanel`, solo amministratore): fatturato − costi diretti = margine lordo − spese
   generali − personale = risultato; mese per mese, per categoria, punto di pareggio (costi fissi medi ÷ % di margine lordo).
+- **Margine per tipo di lavoro** (titolare 03/12/2026, arredi e servizi separati): ogni fattura emessa ha un tipo (`TIPI_RICAVO`: Arredi,
+  Varianti, Home Book e progettazione, Accordi con i brand, Altri servizi) riconosciuto dalla descrizione (`tipoRicavo`), cambiabile
+  dall'elenco Fatture emesse (`f.tipoRicavo`). Agli arredi vanno merce e montaggi; ai servizi i collaboratori sui lavori in proporzione.
+  **Margine per commessa**: fatture emesse e ricevute collegate alla commessa.
 - Le fatture dei fornitori di spese generali/personale non sono "da collegare". Le scadenze già passate quando la fattura è stata caricata
   (storico) si considerano pagate (`caricataIl`, `f.caricata`): non finiscono in "Da guardare".
 
