@@ -317,6 +317,20 @@ Per ogni richiesta:
   Riquadro "Service per rivenditore · MO1950" (`serviceRivPanel`); avvisi all'amministratore: fattura da emettere, e rivenditore che non ha
   pagato a 5 giorni da una RiBa. Non entra nei costi o margini delle commesse.
 
+### Costi di BTWN e conto economico (titolare 03/12/2026)
+- Obiettivo: capire quanto costa BTWN rispetto a quanto guadagna (oggi il margine è solo quello delle commesse).
+- Categorie (`CAT_COSTI`, `GRUPPO_COSTO`): **costi diretti** (merce per commesse, montaggio e trasporti, collaboratori sui lavori, service
+  rivenditore) · **spese generali** (software e telefonia, auto e spostamenti, ufficio e consumi, affitto e utenze, consulenze, marketing,
+  banca e assicurazioni, altre) · **personale** (collaboratori fissi = i 2 collaboratori a partita IVA; stipendi e contributi; compenso
+  titolare: oggi il titolare non prende compenso).
+- **Una categoria per fornitore** (`S.catForn`, chiave P.IVA o nome; "Categorie dei fornitori" `classForn` propone dal nome con `catSuggerita`),
+  vale anche per le fatture future; una singola fattura si cambia dall'elenco (`f.cat`). `catCosto(f)`.
+- **Costi fissi senza fattura** (`S.costiFissi`: descrizione, categoria, € al mese, dal/al) contano nei mesi già passati.
+- **Conto economico BTWN** in Economia (`contoEconomicoPanel`, solo amministratore): fatturato − costi diretti = margine lordo − spese
+  generali − personale = risultato; mese per mese, per categoria, punto di pareggio (costi fissi medi ÷ % di margine lordo).
+- Le fatture dei fornitori di spese generali/personale non sono "da collegare". Le scadenze già passate quando la fattura è stata caricata
+  (storico) si considerano pagate (`caricataIl`, `f.caricata`): non finiscono in "Da guardare".
+
 ### To-do ripetuti
 - "+ To-do" → "Ripeti" ogni settimana (giorno) o ogni mese (1-28); modelli in `S.ricorrenti`, generati da
   `generaRicorrenti` all'apertura e nel promemoria del mattino (un to-do per occorrenza, `ricId`+`dataRic`).
