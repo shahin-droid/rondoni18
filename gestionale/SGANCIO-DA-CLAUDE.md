@@ -30,7 +30,9 @@ nostro con un'app registrata nel Microsoft 365 aziendale, ricordarsi di:
 
 ## Dati
 - Esportare tutto l'archivio condiviso (commesse, clienti, preventivi, ordini,
-  rate, to-do) e importarlo nel nuovo database.
+  rate, to-do, fatture emesse e ricevute, movimenti di banca) con "Esporta backup" e importarlo nel nuovo database.
+  Le fatture nel gestionale sono i dati letti (numero, data, importi, righe, scadenze): i file XML/p7m originali
+  restano in Fattura SMART e nella copia del titolare, e si possono ricaricare quando serve.
 - Accesso con l'account Microsoft aziendale (niente account Claude per i colleghi).
 
 ## Comportamenti da ripristinare fuori da Claude

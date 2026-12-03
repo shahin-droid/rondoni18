@@ -62,18 +62,28 @@ Per ogni richiesta:
 - Le fasi completate si chiudono (`details.fase-chiusa`); i binari arredi/varianti scorrono separati.
 
 ### Workflow
+- **Le tue attività** (cruscotto, `mieAttivita`): di base solo quelle entro `ORIZZONTE` (5 gg) e le scadute; il pulsante "Mostra anche quelle
+  più avanti" (`ui.attAvanti`, titolare 02/12/2026) apre la sezione "Più avanti" per portarsi avanti con il lavoro. I **to-do** (`S.todo`) sono
+  promemoria liberi (a mano, ripetuti, avvisi); le attività si calcolano dal workflow e spariscono facendo il passaggio.
 - Il workflow è una **catena rigida di to-do con promemoria**: niente deve essere dimenticato.
 - Una fase è **verde solo se tutti i passaggi obbligatori sono fatti**, altrimenti rossa.
   Il contatore conta solo i passaggi obbligatori (flag `1` = facoltativo).
 - **Tutte le fasi sono vincolate ai pagamenti**: non si va avanti se la rata collegata non è
   incassata (`pagBlocca`, `puoiAvanzare`, `STEP_PAG`, `TRIG_FASE`).
   **Nessun ordine senza acconto all'ordine incassato** (`okOrdinare` blocca, non chiede).
+  Eccezione (titolare 03/12/2026): le fee di **Home Book e varianti** non bloccano documenti della casa (DWG) e brief; bloccano dalla
+  progettazione in poi (`pagBlocca`). Intanto si vedono come pagamento da fare.
+- **Pagamento mancante** (titolare 02/12/2026): una rata non incassata quando la commessa ha superato la sua fase (o è Chiusa) è rossa
+  "Manca un pagamento" (`pagMancanti`, `pagBadge`) nel cruscotto e nell'elenco commesse. Se col cliente si è concordato di pagare più avanti,
+  "Deroga" sulla rata (`formDeroga`, `r.deroga` = accordo + data facoltativa): diventa gialla "Pagamento in deroga"; passata la data torna rossa.
 - Un passaggio di pagamento si spunta solo confermando l'incasso in una finestra esplicita:
   mai segnare rate incassate in automatico.
 - Fase 15 "Riordino e ripristino" compare **solo se il verbale ha difetti**.
   Verbale senza difetti → firma → Finito. Dopo Finito le segnalazioni sono **ticket post-vendita**
   (garanzia 24 mesi), la commessa non torna indietro.
 - Il capitolato si chiede solo se arriva dal cantiere.
+- Una commessa **Chiusa** (lavoro finito) con rate non ancora incassate resta nel filtro "Attive" dell'elenco commesse (`soldiAperti`)
+  finché non è tutto incassato (titolare 02/12/2026).
 - Tempi dei to-do (`SLA_STEP_DEF`, decisi dal titolare il 25/11/2026; modificabili in Impostazioni › Scadenze dei to-do):
   merce in arrivo **8-9 settimane** ("È arrivata la merce?" 60 gg dall'invio o data di arrivo della conferma);
   **conferma d'ordine da ricevere 5 gg** dall'invio (`CONF_RIC_GG`), poi **verifica 2 gg** (`CONF_VER_GG`, data `o.confIl`);
@@ -171,7 +181,10 @@ Per ogni richiesta:
   solo il totale) → **al cliente = offerta − quota sviluppatore**, tutto + IVA (es. offerta 18 − quota 3 = 15; in `dpCalc` `cli = off − q×1,22`
   perché gli importi sono salvati IVA inclusa). Riquadro "Come si arriva al prezzo" e pulsante "Offerta col margine x%" (`dpUnTarget`)
   nella scheda dell'appartamento; "Applica il margine target a tutti" chiede se togliere le offerte scritte a mano.
-- **Quota dello sviluppatore** per unità (`u.dpQuota`, 2.000–3.000 €) **+ IVA**: BTWN la fattura allo sviluppatore come
+- **Quota dello sviluppatore IVA inclusa** (titolare 03/12/2026, sostituisce "+ IVA" del 26/11): `u.dpQuota` si scrive IVA inclusa
+  (es. 2.000 € = 1.639,34 € + IVA); in `dpCalc` `qI` = IVA inclusa, `q` = imponibile (colonne e rata allo sviluppatore), al cliente = offerta IVA
+  incl. − quota IVA incl. (es. 19.419,16 − 2.000 = 17.419,16).
+- **Quota dello sviluppatore** per unità (`u.dpQuota`, 2.000–3.000 €) (storico: + IVA): BTWN la fattura allo sviluppatore come
   consulenza commerciale strategica (deciso 26/11/2026). **Al cliente = offerta − quota** (come nell'Excel
   "listino / offerta / offerta al cliente"). Unità, tipologie e quote si incollano dall'Excel (`dpImporta`: codice ·
   tipologia · quota · listino · offerta). L'Excel vero resta al titolare: mai nel repository.
@@ -197,6 +210,15 @@ Per ogni richiesta:
   con preliminare e adesione, lo sviluppatore paga [6.000] € + IVA" + riga "Quindi: scadenza…". Promemoria all'amministratore
   30 giorni prima se la soglia non è raggiunta; scaduto → to-do e "Crea la rata del forfait".
 
+### Cantieri convenzionati · segnalazioni (titolare 03/12/2026)
+- Cantiere dove lo sviluppatore **segnala gratis** gli acquirenti; noi offriamo varianti, Home Book e arredi, **ognuno con il suo contratto**
+  (`contratti:'separati'`). Niente capitolati né formule commerciali. Dati in `S.cantieri` (`formCantiere`, vista `#/cantiere/<id>` `vCantiere`,
+  riquadro "Cantieri convenzionati" in Commesse): sviluppatore, sigla, referente, **documenti comuni** chiesti una volta sola (`DOC_CANT`:
+  DWG, capitolato, schemi impianti, scadenze varianti, listini), **unità** (`k.unita`, DWG per unità), clienti segnalati (`clientiCantiere`,
+  `cantiereDi`: `c.cantiereId` o stessa sigla), lavori per lo sviluppatore (fatture al suo cliente).
+- "+ Cliente segnalato" (`formNuovoContatto(pre)`): contatto con cantiere, unità e data di segnalazione, contratti separati. Il cliente
+  **eredita il DWG** della sua unità (o del cantiere): `autoPassi` spunta `dwg_fonte/dwg_rich/dwg`. Primo cantiere: OIKOS Burago; poi Blossom.
+
 ### Verbale di fine lavori
 - Squadre con smartphone: pagina verbale digitale con foto; anche versione cartacea.
 - "Nessun difetto" è sempre possibile.
@@ -218,6 +240,13 @@ Per ogni richiesta:
 - **Tronco comune** (capo commessa): primo contatto → **incarico unico** (un contratto con i servizi
   scelti: Home Book, varianti o entrambi; una fattura con le righe; se una parte la paga un altro,
   fattura separata a lui) → **documenti della casa richiesti una volta sola**.
+- **Contratti separati** (titolare 03/12/2026, privati e clienti di cantiere): in Configura › Condizioni "Come si firmano i servizi"
+  (`c.contratti`: '' = incarico unico, 'separati'). Con 'separati' la fase `homebook` si chiama "Incarichi BTWN" e ha per ogni servizio
+  contratto, firma e incasso: Home Book `hb_invio/hb_firma/hb_pagato` (rata `hb`), varianti `var_acc_invio/var_accordo/var_pagato`
+  (rata `varianti`, `pagTr(k,c)`). Il contratto arredi resta sempre a parte.
+  Documenti (titolare 03/12/2026): con 'separati' i passaggi Home Book chiedono **ACCORDO HOME BOOK** / **ACCORDO HOME BOOK FIRMATO**
+  (`docStep`, cartella 00_INCARICO); le varianti ACCORDO VARIANTI / FIRMATO. Caricando un documento con il tipo scelto in Documenti
+  si spunta da solo il passaggio che lo chiede (`uploadDocs`).
 - **DWG nel privato**: spesso non c'è sviluppatore né impresa. Fonte da scegliere: cliente, architetto
   del cliente, impresa, studio di progettazione, oppure **non esiste → rilievo dello stato di fatto**.
 - **Punti d'incontro flessibili** (brief, presentazione, sopralluogo): insieme di default se entrambi
@@ -250,8 +279,8 @@ Per ogni richiesta:
   non scade prima della data prevista. Primo uso: cantiere Blossom (rilevabile dal 10/01/2027).
 
 ### Banca
-- Estratto conto (PDF Banco BPM o CSV dell'home banking) caricato in **Economia** → `movimentiDaTesto` /
-  `movimentiDaCsv` → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
+- Estratto conto (PDF Banco BPM, CSV dell'home banking o **Excel .xlsx**: Banco BPM "Saldo e Movimenti" non dà il CSV) caricato
+  in **Economia**, anche più file insieme → `movimentiDaFile` (`movimentiDaTesto` / `movimentiDaCsv` / `movimentiDaXlsx`, il .xls vecchio no) → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
   `formBanca`: **propone, l'amministratore conferma** (mai incassi automatici). Movimenti in `S.banca`
   (abbinato / ignorato / da abbinare). Mai committare estratti conto o dati bancari veri.
 
@@ -269,6 +298,15 @@ Per ogni richiesta:
   anagrafiche clienti/fornitori/prodotti. Dentro il programma non c'è un canale per l'assistenza:
   la richiesta API a Wolters Kluwer va via mail (bozza in Outlook).
 - Sempre: propone, l'amministratore conferma. Mai fatture vere nel repository (test con XML sintetici).
+- **Incasso della fattura emessa** (titolare 02/12/2026): colonna "Incasso" nell'elenco Fatture emesse (`incassoFatt`): incassata se le rate
+  collegate sono incassate, oppure segnata a mano con "Segna incassata" (`formIncassoFatt`, `f.incasso` = data, come: bonifico,
+  **compensazione**, contanti, carta, altro conto; nota). Serve per i pagamenti senza bonifico abbinabile (es. MO1950 compensa le partite).
+  Una fattura annullata da una nota di credito dello stesso cliente e importo (stesso anno, NC successiva) si vede "Annullata · nota di credito n." (`ncAnnulla`;
+  una NC annulla una sola fattura, la più recente non incassata).
+- **Carica fattura emessa dalla commessa** (titolare 03/12/2026, scheda Pagamenti, `formFatturaCommessa`): per le fatture fatte fuori dal
+  gestionale. Legge XML/p7m/PDF, propone le rate per importo (una, o la somma di 2-3) o per descrizione delle righe (`trigDaDescr`: varianti,
+  Home Book…), crea la rata se manca, segna la rata **Fatturata** (numero, data, `fatturaId`), spunta i passaggi di fattura e, se lasciato
+  spuntato, contratto inviato e firmato. L'incasso resta da confermare a parte.
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
@@ -331,6 +369,9 @@ Per ogni richiesta:
 - Passaggi: `wfSteps`, `STEP_DOPO` (catena), `STEP_AZIONE` (pulsante), `STEP_PAG`, `STEP_DOC`,
   `autoPassi` (spunte automatiche da rate, documenti, ordini), `avanzaAuto`.
 - Microsoft 365 (Outlook, calendario, Teams, SharePoint) e Fireflies via connettori di Claude (`m365(...)`).
+- **Agenda + Outlook** (titolare 02/12/2026): l'Agenda mostra anche gli appuntamenti del calendario Outlook di chi è collegato
+  (`caricaOutlook`, `outlook_calendar_search`, 60 giorni avanti o indietro), in grigio con l'etichetta "Outlook", solo lettura, non salvati
+  nell'archivio; quelli già presenti nel gestionale (stesso giorno e titolo) non si ripetono. Interruttore "Mostra anche il mio calendario Outlook".
 
 ## Dove vive il gestionale (dal 24/11/2026)
 
