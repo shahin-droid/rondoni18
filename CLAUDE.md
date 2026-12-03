@@ -240,6 +240,9 @@ Per ogni richiesta:
   (`c.contratti`: '' = incarico unico, 'separati'). Con 'separati' la fase `homebook` si chiama "Incarichi BTWN" e ha per ogni servizio
   contratto, firma e incasso: Home Book `hb_invio/hb_firma/hb_pagato` (rata `hb`), varianti `var_acc_invio/var_accordo/var_pagato`
   (rata `varianti`, `pagTr(k,c)`). Il contratto arredi resta sempre a parte.
+  Documenti (titolare 03/12/2026): con 'separati' i passaggi Home Book chiedono **ACCORDO HOME BOOK** / **ACCORDO HOME BOOK FIRMATO**
+  (`docStep`, cartella 00_INCARICO); le varianti ACCORDO VARIANTI / FIRMATO. Caricando un documento con il tipo scelto in Documenti
+  si spunta da solo il passaggio che lo chiede (`uploadDocs`).
 - **DWG nel privato**: spesso non c'è sviluppatore né impresa. Fonte da scegliere: cliente, architetto
   del cliente, impresa, studio di progettazione, oppure **non esiste → rilievo dello stato di fatto**.
 - **Punti d'incontro flessibili** (brief, presentazione, sopralluogo): insieme di default se entrambi
