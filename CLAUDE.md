@@ -221,6 +221,19 @@ Per ogni richiesta:
 - "+ Cliente segnalato" (`formNuovoContatto(pre)`): contatto con cantiere, unità e data di segnalazione, contratti separati. Il cliente
   **eredita il DWG** della sua unità (o del cantiere): `autoPassi` spunta `dwg_fonte/dwg_rich/dwg`. Primo cantiere: OIKOS Burago; poi Blossom.
 
+### Cantiere con accordo quadro varianti (titolare 03/12/2026, primo uso The Green One)
+- La proprietà incarica BTWN in esclusiva della gestione varianti di più edifici. Il cantiere ha `k.aq` (`formAQ`: proprietà `propId`,
+  fee acquirente `pCli` 0,5%, fee proprietà `pProp` 0,2%, consegne previste per edificio, penali, note) e la vista `vCantiereAQ`.
+- Ogni acquirente firma l'accordo varianti e paga lo 0,5% + IVA del prezzo alla firma (solo se chiede varianti); la proprietà paga lo 0,2% + IVA
+  del prezzo di **tutte** le unità vendute (consulenza fino al verbale di fine lavori). Penali per ritardo: **a parte, con accordo transitorio**
+  (nessun calcolo automatico). Per ora la fee 0,2% si fattura alla società di commercializzazione.
+- **Una riga per unità** (`k.unita`, `u.aq=1`, codice edificio.piano.interno es. 07.01.06) che sostituisce la "bibbia clienti" in Excel:
+  acquirente, prezzo, pack arredo, primo incontro, esito (non fa varianti / in uscita), accordo, fattura della fee (`fattCliId`), solleciti,
+  in gestione con la D.L., schede firmate, finiture, verbale, fattura alla proprietà (`fattPropId`), interesse arredo (`formUnitaAQ`).
+  La fase si calcola (`aqFase`): da contattare → accordo da firmare → fee da fatturare/incassare → scelte da firmare / in gestione → varianti
+  firmate (finiture gennaio–febbraio 2027). Filtri per edificio e fase. Niente 96 commesse: la commessa del cliente si apre solo per l'**arredo**
+  ("+ Arredo", `aqArredo` → `formNuovoContatto` con cantiere e unità). L'Excel vero resta al titolare.
+
 ### Verbale di fine lavori
 - Squadre con smartphone: pagina verbale digitale con foto; anche versione cartacea.
 - "Nessun difetto" è sempre possibile.
@@ -423,7 +436,7 @@ Per ogni richiesta:
   rate per acquirente fatte. Da capire con l'uso come gestire le revisioni della personalizzazione (rev. 2).
 - File messi a mano su OneDrive → riconosciuti dal gestionale per spuntare i passaggi (da fare).
 - Pagamenti "una riga per rata": far validare al titolare dopo qualche settimana d'uso.
-- Varianti in cantiere (situazione C) da disegnare insieme alla parte B2B.
+- Varianti in cantiere (situazione C): prima versione fatta come cantiere con accordo quadro varianti (03/12/2026); to-do nel cruscotto per le unità da fare.
 - Ricaricare nel Team le skill (profilo BTWN, prontuari Lema/Flou/Gervasoni) se non ancora fatto.
 - Più avanti, sgancio da Claude
   (vedi `gestionale/SGANCIO-DA-CLAUDE.md`).
