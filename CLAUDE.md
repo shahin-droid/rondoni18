@@ -204,6 +204,15 @@ Per ogni richiesta:
   con preliminare e adesione, lo sviluppatore paga [6.000] € + IVA" + riga "Quindi: scadenza…". Promemoria all'amministratore
   30 giorni prima se la soglia non è raggiunta; scaduto → to-do e "Crea la rata del forfait".
 
+### Cantieri convenzionati · segnalazioni (titolare 03/12/2026)
+- Cantiere dove lo sviluppatore **segnala gratis** gli acquirenti; noi offriamo varianti, Home Book e arredi, **ognuno con il suo contratto**
+  (`contratti:'separati'`). Niente capitolati né formule commerciali. Dati in `S.cantieri` (`formCantiere`, vista `#/cantiere/<id>` `vCantiere`,
+  riquadro "Cantieri convenzionati" in Commesse): sviluppatore, sigla, referente, **documenti comuni** chiesti una volta sola (`DOC_CANT`:
+  DWG, capitolato, schemi impianti, scadenze varianti, listini), **unità** (`k.unita`, DWG per unità), clienti segnalati (`clientiCantiere`,
+  `cantiereDi`: `c.cantiereId` o stessa sigla), lavori per lo sviluppatore (fatture al suo cliente).
+- "+ Cliente segnalato" (`formNuovoContatto(pre)`): contatto con cantiere, unità e data di segnalazione, contratti separati. Il cliente
+  **eredita il DWG** della sua unità (o del cantiere): `autoPassi` spunta `dwg_fonte/dwg_rich/dwg`. Primo cantiere: OIKOS Burago; poi Blossom.
+
 ### Verbale di fine lavori
 - Squadre con smartphone: pagina verbale digitale con foto; anche versione cartacea.
 - "Nessun difetto" è sempre possibile.
