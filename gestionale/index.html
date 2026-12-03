@@ -42,6 +42,7 @@ body.scrolled .comm-top .phase i{margin-bottom:2px}
 /* tabelle compatte con la prima colonna fissa scorrendo di lato (titolare 03/12/2026) */
 .t-compatta table{font-size:12.5px}.t-compatta th{font-size:9.5px;padding:7px 8px;white-space:normal;line-height:1.25}.t-compatta td{padding:6px 8px}.t-compatta td small{font-size:10.5px}
 .t-fissa td:first-child,.t-fissa th:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--line)}.t-fissa thead th:first-child{z-index:4;background:#f7f5f0}.t-fissa td:first-child{max-width:230px;white-space:normal}
+dialog.dlg-big{width:98vw!important;max-width:98vw!important;max-height:96vh!important}dialog.dlg-big .table-wrap{max-height:70vh!important}
 .main{max-width:none}/* su schermi larghi niente bande vuote ai lati */
 </style></head><body>
 <div id="app"><div class="loading">Caricamento…</div></div>
@@ -1651,12 +1652,14 @@ function fieldHtml(f,v){
 }
 function openForm({title,fields,values={},onSave,calc,onDelete,intro,regole,okLabel}){
   const d=$('#modal');
-  d.innerHTML=`<form id="mf" novalidate><div class="modal-head"><h2>${esc(title)}</h2><button type="button" class="ghost icon-btn" data-close aria-label="Chiudi">${ic('x')}</button></div><div class="modal-body">${intro?`<div class="note" style="margin-top:0">${intro}</div>`:''}<div class="form-grid">${fields.map(f=>fieldHtml(f,values)).join('')}</div>${calc?'<div class="calculation" id="calc"></div>':''}<div id="formErr"></div><div class="form-footer">${onDelete?`<button type="button" class="danger" id="mdel" style="margin-right:auto">${ic('trash')}Elimina</button>`:''}<button type="button" data-close>Annulla</button><button class="primary" type="submit">${okLabel||'Salva'}</button></div></div></form>`;
+  d.innerHTML=`<form id="mf" novalidate><div class="modal-head"><h2>${esc(title)}</h2><div style="display:flex;gap:4px;align-items:center"><button type="button" class="ghost small" data-big title="Allarga la finestra a tutto lo schermo (o riportala com'era)">⤢ <span class="dlg-big-l">Allarga</span></button><button type="button" class="ghost icon-btn" data-close aria-label="Chiudi">${ic('x')}</button></div></div><div class="modal-body">${intro?`<div class="note" style="margin-top:0">${intro}</div>`:''}<div class="form-grid">${fields.map(f=>fieldHtml(f,values)).join('')}</div>${calc?'<div class="calculation" id="calc"></div>':''}<div id="formErr"></div><div class="form-footer">${onDelete?`<button type="button" class="danger" id="mdel" style="margin-right:auto">${ic('trash')}Elimina</button>`:''}<button type="button" data-close>Annulla</button><button class="primary" type="submit">${okLabel||'Salva'}</button></div></div></form>`;
   const form=$('#mf');
   if(fields.some(f=>f.type==='images'))wireImages(form);
   const read=()=>{const o={};fields.forEach(f=>{if(f.type==='multi'){o[f.k]=[...form.querySelectorAll(`[name="${f.k}"]:checked`)].map(x=>x.value);return}const el=form.elements[f.k];if(!el)return;if(el.disabled){o[f.k]=f.type==='checkbox'?false:f.type==='number'?null:'';return}o[f.k]=f.type==='checkbox'?el.checked:f.type==='number'?(el.value===''?null:+el.value):el.value.trim()});return o};
   if(calc){const upd=()=>$('#calc').innerHTML=calc(read());form.addEventListener('input',upd);form.addEventListener('change',upd);upd()}
   d.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>d.close());
+  /* finestra allargabile (titolare 03/12/2026): la scelta resta per le finestre successive */
+  {const bb=d.querySelector('[data-big]');const setBig=v=>{d.classList.toggle('dlg-big',v);const l=d.querySelector('.dlg-big-l');if(l)l.textContent=v?'Riduci':'Allarga'};setBig(!!ui.dlgBig);if(bb)bb.onclick=()=>{ui.dlgBig=!d.classList.contains('dlg-big');setBig(ui.dlgBig)}}
   if(onDelete)$('#mdel').onclick=()=>{if(confirm('Eliminare definitivamente?')){onDelete();save();d.close();render();toast('Eliminato')}};
   form.onsubmit=e=>{e.preventDefault();const o=read();const miss=fields.filter(f=>f.req&&(o[f.k]===''||o[f.k]==null)).map(f=>f.l);if(miss.length){$('#formErr').innerHTML=`<div class="error">Compila: ${miss.join(', ')}</div>`;return}
     const h0=location.hash;const res=onSave(o);if(res===false)return;save();d.close();if(location.hash===h0)render.keepScroll=true;render();toast('Salvato')};

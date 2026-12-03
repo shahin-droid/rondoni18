@@ -55,6 +55,8 @@ Per ogni richiesta:
   dentro Claude l'indirizzo si scrive a mano e resta il link "Vedi su Google Maps" (Street View da lì).
 - **ESC disattivato** (26/11/2026): non chiude le finestre né fa uscire dalla pagina (si perdeva il lavoro); chiude solo
   menu e ingrandimenti. Le finestre si chiudono con Annulla o Salva.
+- **Finestre allargabili** (titolare 03/12/2026): ogni finestra `openForm` ha "⤢ Allarga / Riduci" in alto (classe `dlg-big`, quasi tutto
+  lo schermo); la scelta resta per le finestre successive (`ui.dlgBig`).
 - L'intestazione della commessa resta visibile scorrendo (sticky, senza sfarfallio).
 - Nelle tabelle lunghe l'**intestazione delle colonne resta fissa** scorrendo (classe `dp-scroll`: tabella che scorre
   dentro il riquadro, th sticky). Usata nel Design Pack (Prodotti, Abaco, elenco unità, scheda appartamento);
