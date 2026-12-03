@@ -285,6 +285,11 @@ Per ogni richiesta:
   in **Economia**, anche più file insieme → `movimentiDaFile` (`movimentiDaTesto` / `movimentiDaCsv` / `movimentiDaXlsx`, il .xls vecchio no) → `candidatiRata` (importo con/senza IVA o totale fattura, nome cliente, n. fattura) →
   `formBanca`: **propone, l'amministratore conferma** (mai incassi automatici). Movimenti in `S.banca`
   (abbinato / ignorato / da abbinare). Mai committare estratti conto o dati bancari veri.
+- **Riconciliazione fatture ↔ banca** (titolare 03/12/2026, Economia, `riconcilia`/`riconciliaPanel`): abbina fatture emesse e bonifici in entrata
+  (stesso importo + nome o numero di fattura in causale; un bonifico per più fatture; una fattura in più bonifici; stesso nome con importo
+  diverso = "da chiarire"). Mostra fatture non pagate con i giorni dall'emissione, bonifici senza fattura, incassate senza bonifico
+  (compensazioni). "Controlla e conferma" segna incassate solo quelle spuntate (fattura, rate, movimento abbinato). Esclude le fatture annullate
+  da nota di credito e quelle precedenti all'estratto conto caricato (45 gg prima del primo movimento).
 
 ### Fatture (Fattura SMART – Wolters Kluwer, sme.genya.it)
 - Nessuna API pubblica: si caricano in **Economia → Fatture emesse → "Da Fattura SMART"** gli XML FatturaPA
