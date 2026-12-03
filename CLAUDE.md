@@ -160,7 +160,8 @@ Per ogni richiesta:
   P-01.01 = P-1-01; codice = P (piano) + piano + codice dell'unità nel piano: P-1 = piano −1, PR = piano rialzato, P1/P2/P3 = piano 1/2/3
   si scrive col **punto** prima dell'unità (titolare 30/11/2026: P-1.01, PR.01, P2.05; `fmtCodUnita`, anche nell'import Excel);
   il codice letto nel PDF resta in `u.dpFonte.cod` e si vede accanto all'unità), crea o riusa gli arredi tipo nell'abaco (stessa categoria + descrizione + listino = stesso arredo) e li
-  assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Lo sconto cliente va messo a mano.
+  assegna (`pcApplica`). Listini convertiti IVA inclusa, sconto d'acquisto = 1 − prezzo/listino. Con il metodo preventivi le voci nuove
+  prendono subito lo sconto cliente del margine target (offerta e prezzo al cliente escono al caricamento, titolare 03/12/2026).
 - Ogni appartamento ha il **suo pack** (`u.dp.righe`: categoria `CAT_DP`, brand, q.tà, listino, sconto d'acquisto dal brand,
   flag "Fissi", "Sc. cliente %" per riga → offerta calcolata `offA` se non scritta a mano); due offerte: **Full pack** (`u.dp.off`) e **Arredi fissi** (`u.dp.offFissi`). Importi salvati **IVA inclusa**,
   trasporto e montaggio compresi, come nel Design Pack presentato (`dpK`). **A schermo tutto IVA esclusa con l'ivato sotto** (titolare 30/11/2026,
