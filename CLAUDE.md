@@ -294,6 +294,10 @@ Per ogni richiesta:
   **compensazione**, contanti, carta, altro conto; nota). Serve per i pagamenti senza bonifico abbinabile (es. MO1950 compensa le partite).
   Una fattura annullata da una nota di credito dello stesso cliente e importo (stesso anno, NC successiva) si vede "Annullata · nota di credito n." (`ncAnnulla`;
   una NC annulla una sola fattura, la più recente non incassata).
+- **Carica fattura emessa dalla commessa** (titolare 03/12/2026, scheda Pagamenti, `formFatturaCommessa`): per le fatture fatte fuori dal
+  gestionale. Legge XML/p7m/PDF, propone le rate per importo (una, o la somma di 2-3) o per descrizione delle righe (`trigDaDescr`: varianti,
+  Home Book…), crea la rata se manca, segna la rata **Fatturata** (numero, data, `fatturaId`), spunta i passaggi di fattura e, se lasciato
+  spuntato, contratto inviato e firmato. L'incasso resta da confermare a parte.
 - **Fatture dei fornitori** (02/12/2026): riquadro sempre visibile in Economia con "Carica fattura fornitore (PDF o XML)". Il PDF
   (es. Cubo Design / Binova) si legge con `fatturaDaPdf` (numero, data, fornitore, totale, IVA, scadenze "gg.mm.aaaa RB importo",
   "Riferimento"); l'XML con `fattureDaXmlFull` (scadenze con `MP_MODO`, MP12 = RiBa). Le scadenze delle fatture non legate a un ordine
