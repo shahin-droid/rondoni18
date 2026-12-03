@@ -1174,10 +1174,12 @@ function quadroFatturePanel(){const E=S.fatture||[],Rc=S.fattureRic||[];const an
 /* ---------- Riconciliazione fatture emesse ↔ bonifici in entrata (titolare 03/12/2026): propone, l'amministratore conferma ---------- */
 function riconcilia(){const nrm=x=>String(x||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ');
   const tk=n=>nrm(n).split(/\s+/).filter(t=>t.length>=4&&!/^(srls?|spa|group|costruire|societa|snc|sas)$/.test(t));
-  const nomeF=f=>(cliente(f.clienteId)||{}).nome||'';const nameOk=(f,b)=>{const d=nrm(b.desc);return tk(nomeF(f)).some(t=>d.includes(t))||d.includes('fattura n. '+String(f.numero).toLowerCase())||d.includes('fatt. '+String(f.numero).toLowerCase())};
+  const nomeF=f=>(cliente(f.clienteId)||{}).nome||'';/* numero della fattura citato nella causale: "fattura n. 45", "fatt 45", "consulenza n45" */const numOk=(f,b)=>{const n=String(f.numero||'').replace(/^0+/,'');return!!n&&/^\d+$/.test(n)&&new RegExp('(?:fattura|fatt|ft|n)\\.?\\s*(?:n\\.?\\s*)?0*'+n+'(?!\\d)','i').test(b.desc||'')&&b.data>=f.data};const nameOk=(f,b)=>{const d=nrm(b.desc);return tk(nomeF(f)).some(t=>d.includes(t))||numOk(f,b)};
   const B=(S.banca||[]).filter(b=>+b.importo>0&&b.stato!=='ignorato'&&!/storno scritture/i.test(b.desc||''));
   const da0=(S.banca||[]).map(b=>b.data).sort()[0]||'';const dal=da0?addDays(da0,-45):'';/* solo le fatture coperte dall'estratto conto */const inv=(S.fatture||[]).filter(f=>+f.totale>0&&!/credito/i.test(f.tipo||'')&&!ncAnnulla(f)&&(!dal||f.data>=dal));
   const used=new Set(),M={};const dd=(a,b)=>Math.abs(new Date(a)-new Date(b))/864e5;const tot=f=>+f.totale||0;
+  /* 0: bonifici già abbinati a mano a una fattura */
+  inv.forEach(f=>{const bs=B.filter(b=>(b.fatturaIds||[]).includes(f.id));if(bs.length){bs.forEach(b=>used.add(b.id));M[f.id]={tipo:'abbinato',movs:bs}}});
   /* 1: stesso importo e stesso nome (o numero di fattura nella causale) */
   inv.slice().sort((a,b)=>a.data.localeCompare(b.data)).forEach(f=>{const c=B.filter(b=>!used.has(b.id)&&Math.abs(b.importo-tot(f))<=1&&nameOk(f,b)).sort((a,b)=>dd(a.data,f.data)-dd(b.data,f.data));if(c[0]){used.add(c[0].id);M[f.id]={tipo:'esatto',movs:[c[0]]}}});
   /* 2: stesso importo, un solo bonifico possibile dopo la fattura (pagato da un'altra persona) */
@@ -1187,7 +1189,7 @@ function riconcilia(){const nrm=x=>String(x||'').normalize('NFKD').replace(/[̀-
     for(let i=0;i<fs.length&&!hit;i++)for(let j=i+1;j<fs.length&&!hit;j++){if(Math.abs(tot(fs[i])+tot(fs[j])-b.importo)<=1)hit=[fs[i],fs[j]];for(let k=j+1;k<fs.length&&!hit;k++)if(Math.abs(tot(fs[i])+tot(fs[j])+tot(fs[k])-b.importo)<=1)hit=[fs[i],fs[j],fs[k]]}
     if(hit){used.add(b.id);hit.forEach(f=>M[f.id]={tipo:'più fatture in un bonifico',movs:[b]})}});
   /* 4: una fattura pagata in 2-3 bonifici */
-  inv.forEach(f=>{if(M[f.id])return;const bs=B.filter(b=>!used.has(b.id)&&b.data>=f.data&&(nameOk(f,b)||nrm(b.desc).includes(String(f.numero)))).slice(0,12);let hit=null;
+  inv.forEach(f=>{if(M[f.id])return;const bs=B.filter(b=>!used.has(b.id)&&b.data>=f.data&&nameOk(f,b)).slice(0,12);let hit=null;
     for(let i=0;i<bs.length&&!hit;i++)for(let j=i+1;j<bs.length&&!hit;j++){if(Math.abs(bs[i].importo+bs[j].importo-tot(f))<=1)hit=[bs[i],bs[j]];for(let k=j+1;k<bs.length&&!hit;k++)if(Math.abs(bs[i].importo+bs[j].importo+bs[k].importo-tot(f))<=1)hit=[bs[i],bs[j],bs[k]]}
     if(hit){hit.forEach(b=>used.add(b.id));M[f.id]={tipo:'pagata in più bonifici',movs:hit}}});
   /* 5: stesso nome ma importo diverso (entro il 25%): da chiarire */
