@@ -333,7 +333,11 @@ Per ogni richiesta:
 - **Margine per tipo di lavoro** (titolare 03/12/2026, arredi e servizi separati): ogni fattura emessa ha un tipo (`TIPI_RICAVO`: Arredi,
   Varianti, Home Book e progettazione, Accordi con i brand, Altri servizi) riconosciuto dalla descrizione (`tipoRicavo`), cambiabile
   dall'elenco Fatture emesse (`f.tipoRicavo`). Agli arredi vanno merce e montaggi; ai servizi i collaboratori sui lavori in proporzione.
-  **Margine per commessa**: fatture emesse e ricevute collegate alla commessa.
+  **Margine per commessa**: fatturato dalle rate fatturate della commessa (una fattura divisa tra più commesse, es. un voucher dello
+  sviluppatore, conta per la sua parte), altrimenti dalle fatture collegate; costi = fatture dei fornitori collegate.
+- **Clienti storici di un cantiere convenzionato** (titolare 03/12/2026): commesse "COGNOME · CANTIERE unità" collegate al cantiere, con il
+  rivenditore partner (margine 50/50); chiuse (fase Finito, rate = fatture emesse incassate, costi = fatture del partner) oppure aperte
+  (prima la cucina, poi il resto degli arredi).
 - Le fatture dei fornitori di spese generali/personale non sono "da collegare". Le scadenze già passate quando la fattura è stata caricata
   (storico) si considerano pagate (`caricataIl`, `f.caricata`): non finiscono in "Da guardare".
 
