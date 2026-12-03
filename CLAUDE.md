@@ -71,6 +71,8 @@ Per ogni richiesta:
 - **Tutte le fasi sono vincolate ai pagamenti**: non si va avanti se la rata collegata non è
   incassata (`pagBlocca`, `puoiAvanzare`, `STEP_PAG`, `TRIG_FASE`).
   **Nessun ordine senza acconto all'ordine incassato** (`okOrdinare` blocca, non chiede).
+  Eccezione (titolare 03/12/2026): le fee di **Home Book e varianti** non bloccano documenti della casa (DWG) e brief; bloccano dalla
+  progettazione in poi (`pagBlocca`). Intanto si vedono come pagamento da fare.
 - **Pagamento mancante** (titolare 02/12/2026): una rata non incassata quando la commessa ha superato la sua fase (o è Chiusa) è rossa
   "Manca un pagamento" (`pagMancanti`, `pagBadge`) nel cruscotto e nell'elenco commesse. Se col cliente si è concordato di pagare più avanti,
   "Deroga" sulla rata (`formDeroga`, `r.deroga` = accordo + data facoltativa): diventa gialla "Pagamento in deroga"; passata la data torna rossa.
