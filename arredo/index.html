@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>La vostra casa, arredata per voi · BTWN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<style>
+/* Modulo pubblico BTWN per le campagne (una per cantiere): ?c=<codice campagna>.
+   Ogni invio manda una mail a info@btwn.it (FormSubmit) con un codice che il gestionale legge da Outlook
+   e trasforma in una richiesta "Da contattare" con il suo to-do. Nessun importo, voucher o contributo qui. */
+:root{--bg:#f3f1ec;--paper:#fff;--ink:#151412;--ink-2:#4a4743;--muted:#7a756e;--line:#d9d5cc;--accent:#e8451a;--ok:#2f6b3a;--err:#b04c45;--f:"Archivo",system-ui,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding:22px 16px 48px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.02em;font-stretch:110%}.logo b{color:var(--accent);font-weight:800}
+.logo small{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted);margin-top:-2px}
+.kick{margin:34px 0 6px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,8.5vw,46px);line-height:1.04;margin:0 0 14px;font-weight:800;font-stretch:88%;letter-spacing:-.01em}
+.lead{color:var(--ink-2);margin:0 0 16px}
+ul.pt{list-style:none;padding:0;margin:0 0 26px}ul.pt li{padding:9px 0 9px 26px;position:relative;border-top:1px solid var(--line);color:var(--ink-2);font-size:16px}
+ul.pt li:before{content:"";position:absolute;left:2px;top:17px;width:12px;height:2px;background:var(--accent)}
+.card{background:var(--paper);border-radius:18px;padding:22px 18px;box-shadow:0 18px 50px -24px rgba(20,18,14,.35)}
+.steps{display:flex;gap:8px;margin-bottom:18px}.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps span.on{background:var(--ink)}
+.stepl{font-size:13px;color:var(--muted);margin:-8px 0 14px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend,.lab{font-weight:700;font-size:16px;margin-bottom:10px;padding:0;display:block}
+.opt{font-weight:400;color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px;user-select:none;transition:.12s}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+.f{margin-bottom:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+a{color:var(--ink)}
+.btns{display:flex;gap:10px;margin-top:8px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:15px 20px;cursor:pointer;font-size:16px}
+.pri{background:var(--accent);color:#fff;flex:1}.pri:disabled{opacity:.6}
+.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.err{color:var(--err);font-size:14px;margin:6px 0 0;min-height:1em}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:12px 4px}.done .ok{width:56px;height:56px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 14px}
+.done h2{font-size:26px;margin:0 0 8px;font-stretch:90%}
+.foot{font-size:12px;color:var(--muted);margin-top:26px;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">BT<b>W</b>N<small>BETWEEN CONTRACT &amp; DESIGN</small></div>
+  <div class="kick" id="kick"></div>
+  <h1 id="titolo">La vostra casa, arredata per voi</h1>
+  <p class="lead" id="intro"></p>
+  <ul class="pt" id="punti"></ul>
+
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="steps"><span class="on"></span><span id="s2bar"></span></div>
+      <section id="p1">
+        <p class="stepl">Passaggio 1 di 2 · La vostra casa</p>
+        <fieldset><legend>Che tipo di appartamento avete acquistato?</legend><div class="chips" data-n="tipologia" data-t="radio">
+          Monolocale|Bilocale|Trilocale|Quadrilocale|Pentalocale o più</div></fieldset>
+        <fieldset><legend>A che punto siete con l'arredo?</legend><div class="chips" data-n="statoArredo" data-t="radio">
+          Tutto da arredare|Parzialmente arredato|Quasi completo|Ancora in valutazione</div></fieldset>
+        <fieldset><legend>Quali ambienti o arredi vi mancano? <span class="opt">(anche più di uno)</span></legend><div class="chips" data-n="ambienti" data-t="checkbox">
+          Cucina|Soggiorno|Tavolo e sedie|Camera matrimoniale|Cameretta|Armadi|Arredo bagno|Illuminazione|Spazi esterni|Altro</div></fieldset>
+        <fieldset><legend>Entro quando vi servono consegnati e montati?</legend><div class="chips" data-n="entro" data-t="radio">
+          Entro 3 mesi|Entro 6 mesi|Entro 12 mesi|Oltre 12 mesi|Non lo so ancora</div></fieldset>
+        <fieldset><legend>State già valutando altri preventivi? <span class="opt">(facoltativo)</span></legend><div class="chips" data-n="altriPrev" data-t="radio">
+          Sì, ne sto valutando|Non ancora|Preferisco non dirlo</div></fieldset>
+        <fieldset><legend>Budget previsto per gli arredi mancanti <span class="opt">(facoltativo)</span></legend><div class="chips" data-n="budget" data-t="radio">
+          Fino a 10.000 €|10.000 – 20.000 €|20.000 – 35.000 €|35.000 – 50.000 €|Oltre 50.000 €|Non ho ancora un'idea</div></fieldset>
+        <p class="err" id="e1"></p>
+        <div class="btns"><button type="button" class="pri" id="avanti">Avanti</button></div>
+      </section>
+      <section id="p2" hidden>
+        <p class="stepl">Passaggio 2 di 2 · I vostri recapiti</p>
+        <div class="f"><label class="lab" for="nome">Nome e cognome</label><input type="text" id="nome" autocomplete="name" required></div>
+        <div class="f"><label class="lab" for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" required></div>
+        <div class="f"><label class="lab" for="tel">Telefono</label><input type="tel" id="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="f"><label class="lab" for="nota">Volete aggiungere qualcosa? <span class="opt">(facoltativo)</span></label><textarea id="nota" placeholder="Es. orari in cui preferite essere chiamati, cosa avete in mente…"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Lasciare vuoto <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+        <label class="chk f"><input type="checkbox" id="priv"><span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> e acconsento a essere ricontattato da BTWN per questa richiesta.</span></label>
+        <p class="err" id="e2"></p>
+        <div class="btns"><button type="button" class="sec" id="indietro">Indietro</button><button type="submit" class="pri" id="invia">Chiedete di essere ricontattati</button></div>
+      </section>
+      <section id="ok" hidden><div class="done"><div class="ok">✓</div><h2>Grazie, richiesta ricevuta</h2>
+        <p class="lead">Un Personal Architect di BTWN vi contatterà nei prossimi giorni per fissare un primo incontro e presentarvi le condizioni riservate.</p></div></section>
+    </form>
+  </div>
+  <p class="foot">BTWN – Between Contract &amp; Design · <a href="mailto:info@btwn.it">info@btwn.it</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+</div>
+<script>
+/* Campagne: per un nuovo cantiere aggiungi qui una voce (codice = quello della campagna nel gestionale). */
+const CAMPAGNE={
+  'tgo-l1':{nome:'The Green One – Lotto 1',origine:'BeCò',kick:'The Green One · Lotto 1',
+    titolo:'La vostra casa, arredata per voi',
+    intro:'Per gli acquirenti del Lotto 1 abbiamo preparato condizioni dedicate per progettare e arredare la nuova casa. Lasciateci qualche informazione e i vostri recapiti: vi ricontatteremo per conoscerci e presentarvi le condizioni riservate.',
+    punti:['Un Personal Architect che parte dalla pianta del vostro appartamento','Marchi di design di ogni fascia, da combinare nello stesso progetto','Un unico interlocutore per progetto, fornitura, consegna e montaggio']}
+};
+const DEST='https://formsubmit.co/ajax/info@btwn.it';
+const GESTIONALE='https://claude.ai/artifact/WD7K9bz46UpK13HvHxxjLu';
+const q=new URLSearchParams(location.search);const CODE=(q.get('c')||'tgo-l1').toLowerCase();const C=CAMPAGNE[CODE]||CAMPAGNE['tgo-l1'];
+const $=s=>document.querySelector(s);
+$('#kick').textContent=C.kick;$('#titolo').textContent=C.titolo;$('#intro').textContent=C.intro;document.title=C.titolo+' · BTWN';
+C.punti.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('#punti').appendChild(li)});
+document.querySelectorAll('.chips').forEach(box=>{const opts=box.textContent.split('|').map(s=>s.trim()).filter(Boolean);box.textContent='';
+  opts.forEach(o=>{const l=document.createElement('label');const i=document.createElement('input');i.type=box.dataset.t;i.name=box.dataset.n;i.value=o;const sp=document.createElement('span');sp.textContent=o;l.append(i,sp);box.appendChild(l)})});
+const val=n=>{const L=[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value);return document.querySelector(`input[name="${n}"]`).type==='checkbox'?L:(L[0]||'')};
+function passo(n){$('#p1').hidden=n!==1;$('#p2').hidden=n!==2;$('#s2bar').classList.toggle('on',n===2);window.scrollTo({top:$('.card').offsetTop-12,behavior:'smooth'})}
+$('#avanti').onclick=()=>{const m=[];if(!val('tipologia'))m.push('la tipologia');if(!val('statoArredo'))m.push("lo stato dell'arredo");if(!val('ambienti').length)m.push('almeno un ambiente');if(!val('entro'))m.push('entro quando');
+  $('#e1').textContent=m.length?'Manca '+m.join(', ')+'.':'';if(!m.length)passo(2)};
+$('#indietro').onclick=()=>passo(1);
+$('#priv').onchange=()=>{if($('#priv').checked)$('#e2').textContent=''};
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$('#f').onsubmit=async e=>{e.preventDefault();
+  const d={v:1,c:CODE,camp:C.nome,orig:C.origine,tipologia:val('tipologia'),statoArredo:val('statoArredo'),ambienti:val('ambienti'),entro:val('entro'),altriPrev:val('altriPrev'),budget:val('budget'),
+    nome:$('#nome').value.trim(),email:$('#email').value.trim().toLowerCase(),tel:$('#tel').value.trim(),nota:$('#nota').value.trim()};
+  const m=[];if(d.nome.split(/\s+/).length<2)m.push('nome e cognome');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))m.push("un'email valida");if(d.tel.replace(/\D/g,'').length<6)m.push('il telefono');if(!$('#priv').checked)m.push("l'accettazione dell'informativa");
+  if(m.length){$('#e2').textContent='Manca '+m.join(', ')+'.';return}$('#e2').textContent='';
+  if($('#hp').value){passo(0);$('#ok').hidden=false;return}
+  /* stesso invio ripetuto (doppio clic, ricarica) = stesso codice: il gestionale non crea doppioni */
+  const h=hash(JSON.stringify(d)),K='btwn-rq-'+CODE;const prev=store.get(K);d.rid=prev&&prev.h===h?prev.rid:(Date.now().toString(36)+Math.random().toString(36).slice(2,8));d.inviata=new Date().toISOString();
+  const btn=$('#invia');btn.disabled=true;btn.textContent='Invio in corso…';
+  const body={_subject:`[BTWN] Richiesta arredo · ${C.nome} · ${d.nome.toUpperCase()}`,_template:'table',_captcha:'false',_replyto:d.email,
+    'Campagna':C.nome+' (origine '+C.origine+')','Nome e cognome':d.nome,'Email':d.email,'Telefono':d.tel,'Appartamento':d.tipologia,'Stato arredo':d.statoArredo,'Ambienti da arredare':d.ambienti.join(', '),
+    'Consegna e montaggio':d.entro,'Altri preventivi':d.altriPrev||'—','Budget':d.budget||'—','Nota':d.nota||'—','Scheda nel gestionale':GESTIONALE+' (Richieste)','Codice per il gestionale':'BTWNRQ1:'+b64(JSON.stringify(d))+':FINE'};
+  try{const r=await fetch(DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'invio');
+    store.set(K,{h,rid:d.rid});$('#p1').hidden=$('#p2').hidden=true;$('.steps').hidden=true;$('#ok').hidden=false;window.scrollTo({top:$('.card').offsetTop-12,behavior:'smooth'})}
+  catch(err){btn.disabled=false;btn.textContent='Chiedete di essere ricontattati';$('#e2').innerHTML='Non siamo riusciti a inviare la richiesta. Riprovate tra poco oppure scriveteci a <a href="mailto:info@btwn.it">info@btwn.it</a>.'}};
+</script>
+</body>
+</html>
