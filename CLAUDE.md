@@ -324,6 +324,11 @@ Per ogni richiesta:
   PIANTA DI MASSIMA FIRMATA). Poi chi fa l'arredo esce di scena e chi segue le varianti fa l'elettrico con i clienti; chi fa l'arredo fissa un
   **incontro dedicato all'arredo** (fase `incarredo`: `ba_app` fissa, `ba_inc` fatto con note `c.noteArredo` su budget, finiture, materiali,
   tessuti, `budget`) e solo dopo progetta e preventiva gli arredi. Il budget non si chiede più nella prima call.
+- **Note e appunti** (titolare 04/12/2026): sotto il brief arredo (`incontro`, `noteRaccolta`), il brief varianti (`var_richieste`, `noteVarianti`)
+  e l'incontro arredo (`ba_inc`, `noteArredo`) ci sono note, "Importa dal resoconto Fireflies" (nel campo giusto, `ffCampo`) e **"Foto degli
+  appunti"** dal telefono (`caricaAppunti`: ridotta a 1600 px, tipo APPUNTI BRIEF, `f.appunti` = passaggio, copia su OneDrive in 02_BRIEF).
+  "Trasforma in testo" chiede a Claude di trascriverla nelle note (capability `sample` con immagini, `appuntiTesto`); se non si può resta la foto.
+  La versione ufficiale dichiara quindi anche `sample: {images: true}`.
 - Si decide una volta per commessa (`piantaDecidi`): sì se è ancora al brief, le commesse già oltre restano come prima.
 
 ### Rilievo
