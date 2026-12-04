@@ -43,6 +43,8 @@ Per ogni richiesta:
 
 ### Interfaccia
 - **Nomi dei clienti sempre in MAIUSCOLO.**
+- **Commesse dei clienti di cantiere** (titolare 04/12/2026): nome = sigla del cantiere + unità + cliente, es. "TGO 10.05.25 · ROSSI MARIO",
+  "OIKOS B32 · ROSSI" (`nomeCantNuovo`, le commesse vecchie si rinominano da sole all'apertura; anche `aqCrea` e "+ Cliente segnalato").
 - Le opzioni escluse o non pertinenti sono **in grigio o nascoste**, mai cliccabili a vuoto.
 - Dopo un'azione **resta sulla stessa pagina e nello stesso punto** (`render.keepScroll=true`): dopo il salvataggio di
   una finestra `openForm` lo fa da solo se la pagina non cambia, e `render` ripristina anche lo scorrimento dei binari.
