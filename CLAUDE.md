@@ -317,6 +317,11 @@ Per ogni richiesta:
   (`pe_layout`) → **presentazione insieme al cliente** di architettonico + idrico + arredo di massima (`pe_pres`) → **il cliente conferma** (`pe_ok`)
   → in parallelo progetto **elettrico** tenendo conto degli arredi (`imp_prog`, poi presentazione, firma, invio al cantiere come prima) e
   **progettazione arredi** vera. L'elettrico si discute dopo il layout, non nella prima call.
+- Binario arredi (titolare 04/12/2026): call fatta → note emerse o resoconto Fireflies (`incontro`; budget facoltativo) → aspetta il DWG →
+  layout (`pe_layout`) → **fissa la nuova call** con il cliente (`pe_app`) → presentazione insieme → se il cliente chiede **modifiche**
+  ("Passa le modifiche", `formModPianta`: architettonico e idrico a chi segue le varianti, arredo a chi fa l'arredo, o tutte e due; to-do con `t.pe`)
+  → fatte tutte, to-do "ripresenta" (`pe_ripres`, call o mail) → **conferma e firma** del cliente in call o per mail (`pe_ok`, documento
+  PIANTA DI MASSIMA FIRMATA). Poi Matteo progetta e preventiva gli arredi, Alberto fa l'elettrico con i clienti.
 - Si decide una volta per commessa (`piantaDecidi`): sì se è ancora al brief, le commesse già oltre restano come prima.
 
 ### Rilievo
