@@ -10,6 +10,8 @@ non le parole esatte.
 
 ## Struttura del repository
 
+- Repository GitHub **shahin-droid/btwn-gestionale** (rinominato dal titolare il 04/12/2026, prima `rondoni18`: il vecchio indirizzo rimanda al nuovo).
+
 - `gestionale/index.html` – tutta l'app (single page, un solo file: HTML, CSS, JS).
 - `gestionale/SGANCIO-DA-CLAUDE.md` – cosa fare quando l'app esce da Claude e va su un sito nostro.
 - `gestionale/mappa.html`, `gestionale/mappa-b2c.html` – mappe dei flussi.
