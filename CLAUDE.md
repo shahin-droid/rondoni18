@@ -340,6 +340,10 @@ Per ogni richiesta:
   chi, referente, data, confermata, sollecito, storico). Finché non è confermato c'è un to-do di sollecito;
   "Rispondi al cliente" prepara la mail su quando si fa il rilievo. Con le varianti e il sopralluogo
   insieme, "cantiere pronto" (`var_pronto`) e casa rilevabile si spuntano a vicenda.
+- **Tre scelte nella fase Rilievo** (titolare 04/12/2026, `rilStato`, `c.rilievo`): **Casa rilevabile** (apre la conferma con la data; poi
+  riquadro "Data del rilievo" con "Fissa la data del rilievo" / "Cambia la data" = appuntamento `ril_uscita` in agenda) · **Non rilevabile**
+  (`'attesa'`: si aspetta la data, resta il sollecito) · **Procedura speciale** (`'speciale'`: disegni tecnici, dichiarazione, spese al cliente).
+  Il passaggio si chiama "Rilievo fatto: caricalo".
 - **Data master del cantiere** (25/11/2026): per i clienti di un cantiere (stessa sigla, `siglaCantiere`) la data in cui è
   rilevabile si registra una volta per tutto il cantiere (`S.rilCantiere[sigla]`, "Vale per: Tutto il cantiere") e scende
   su tutti gli appartamenti, anche quelli creati dopo (`rilDaMaster`). Un appartamento può avere una data propria
