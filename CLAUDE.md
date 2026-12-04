@@ -72,6 +72,9 @@ Per ogni richiesta:
   più avanti" (`ui.attAvanti`, titolare 02/12/2026) apre la sezione "Più avanti" per portarsi avanti con il lavoro. I **to-do** (`S.todo`) sono
   promemoria liberi (a mano, ripetuti, avvisi); le attività si calcolano dal workflow e spariscono facendo il passaggio.
 - Il workflow è una **catena rigida di to-do con promemoria**: niente deve essere dimenticato.
+- **Togliere una spunta** (titolare 04/12/2026, se spuntata per errore): `stepTogli` toglie anche i passaggi collegati (`stepCollegati`: quelli dopo
+  nella catena `STEP_DOPO`, quelli spuntati da soli insieme a lui `c.stepsAuto`, l'altro binario se fatto insieme) chiedendo conferma, e la fase torna
+  indietro se il passaggio è di una fase precedente. Le spunte che vengono dai dati (rate, documenti, budget) tornano finché i dati restano.
 - Una fase è **verde solo se tutti i passaggi obbligatori sono fatti**, altrimenti rossa.
   Il contatore conta solo i passaggi obbligatori (flag `1` = facoltativo).
 - **Tutte le fasi sono vincolate ai pagamenti**: non si va avanti se la rata collegata non è
