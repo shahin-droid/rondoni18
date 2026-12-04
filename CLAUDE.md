@@ -310,6 +310,15 @@ Per ogni richiesta:
   o pavimenti diversi/superiori, pagatore cliente/sviluppatore/ripartito, eventuale fee proprietà per monitoraggio
   cantiere) → **C va disegnata a parte**, con la parte B2B.
 
+### Pianta di massima: privato con varianti e arredi (titolare 04/12/2026, primo uso OIKOS 88P)
+- Dopo il brief fatto insieme (Alberto tecnico, Matteo arredo in pianta, solo ingombri) c'è un passaggio comune prima del progetto arredi
+  (`conPianta`, `c.pianta`, `WF_VAR_PIANTA`; fase "Brief e pianta di massima"): chi segue le varianti **aggiorna il DWG (muri, porte, idrico)**
+  e scrive la **data di consegna** (`pe_dwg`, `c.peDwg`) → chi fa l'arredo vede il to-do del **layout arredo di massima** da quella data
+  (`pe_layout`) → **presentazione insieme al cliente** di architettonico + idrico + arredo di massima (`pe_pres`) → **il cliente conferma** (`pe_ok`)
+  → in parallelo progetto **elettrico** tenendo conto degli arredi (`imp_prog`, poi presentazione, firma, invio al cantiere come prima) e
+  **progettazione arredi** vera. L'elettrico si discute dopo il layout, non nella prima call.
+- Si decide una volta per commessa (`piantaDecidi`): sì se è ancora al brief, le commesse già oltre restano come prima.
+
 ### Rilievo
 - Si fa solo quando la casa è **rilevabile**: lo conferma l'impresa o l'architetto del cliente (a volte il
   cliente o la direzione lavori). Passaggio `ril_pronto` + riquadro "Casa rilevabile" (`c.rilevabile`:
