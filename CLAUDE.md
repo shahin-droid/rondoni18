@@ -357,6 +357,8 @@ Per ogni richiesta:
 - **Riquadri di Economia** (titolare 04/12/2026): **Lavoro potenziale** (valore delle commesse attive/sospese/chiuse; Design Pack = tutti i pack
   se aderiscono tutti, convertiti IVA esclusa) · **Fatturato** · **Da fatturare** · **Incassato** · **Da incassare**, tutto + IVA, con
   potenziale = fatturato + da fatturare e fatturato = incassato + da incassare. Nella tabella "Per commessa" la colonna si chiama Potenziale.
+  La tabella "Per commessa" scorre con barra propria e intestazione fissa e ha i filtri (`ui.ecoFil`): Tutte · Fatture da incassare ·
+  Scadute · Da fatturare · Tutto incassato, con il totale del filtro.
 - **Conto economico BTWN** in Economia (`contoEconomicoPanel`, solo amministratore): fatturato − costi diretti = margine lordo − spese
   generali − personale = risultato; mese per mese, per categoria, punto di pareggio (costi fissi medi ÷ % di margine lordo).
 - **Margine per tipo di lavoro** (titolare 03/12/2026, arredi e servizi separati): ogni fattura emessa ha un tipo (`TIPI_RICAVO`: Arredi,
