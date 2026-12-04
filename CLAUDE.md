@@ -344,7 +344,10 @@ Per ogni richiesta:
   rilevabile (impresa, cliente, architetto, cantiere: spuntato quando si registra a chi) → `ril_pronto` la casa è rilevabile dal… (data,
   "Cambia") → `ril_app` **fissa il giorno dell'uscita** per il rilievo (appuntamento in agenda, data scelta da noi, anche dopo quella in cui è
   rilevabile; "Cambia la data"; avviso rosso se è prima della data rilevabile; to-do una settimana prima della data rilevabile) → `ril_uscita`
-  "Rilievo fatto: caricalo" (to-do dal giorno dell'uscita) → riprogetta, cruscotto, offerta post-rilievo. Dettagli sulle righe in `rilRiga`.
+  "Rilievo fatto: caricalo" (to-do dal giorno dell'uscita). Dettagli sulle righe in `rilRiga`.
+- **Fase Post rilievo** separata (titolare 04/12/2026, `postrilievo` dopo `rilievo`): riquadro "Cruscotto post-rilievo · rev. N" (`diffRilievoBox`)
+  e i passaggi riprogetta/listini (`ril_adegua`), salva il cruscotto (`ril_diff`), offerta post-rilievo firmata (`ril_rifirma`); con procedura
+  speciale sono facoltativi. Le commesse già oltre il rilievo scalano di una fase una volta sola (`migraPR`, `c.wfpr`, chiamata anche in `avanzaAuto`).
   Sopra resta la scelta (`rilStato`, `c.rilievo`): Casa rilevabile · Non rilevabile (`'attesa'`) · Procedura speciale (`'speciale'`).
 - **Data master del cantiere** (25/11/2026): per i clienti di un cantiere (stessa sigla, `siglaCantiere`) la data in cui è
   rilevabile si registra una volta per tutto il cantiere (`S.rilCantiere[sigla]`, "Vale per: Tutto il cantiere") e scende
