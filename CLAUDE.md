@@ -361,6 +361,8 @@ Per ogni richiesta:
   potenziale = fatturato + da fatturare e fatturato = incassato + da incassare. Nella tabella "Per commessa" la colonna si chiama Potenziale.
   La tabella "Per commessa" scorre con barra propria e intestazione fissa e ha i filtri (`ui.ecoFil`): Tutte · Fatture da incassare ·
   Scadute · Da fatturare · Tutto incassato, con il totale del filtro.
+  Accanto, menu **cantiere** (`ui.ecoCant`: un cantiere convenzionato/AQ via `cantiereDi`, es. solo THE GREEN ONE con la fee della proprietà,
+  oppure "Senza cantiere") e ricerca per commessa o cliente (`ui.ecoQ`); si combinano con i filtri (titolare 04/12/2026).
 - **Conto economico BTWN** in Economia (`contoEconomicoPanel`, solo amministratore): fatturato − costi diretti = margine lordo − spese
   generali − personale = risultato; mese per mese, per categoria, punto di pareggio (costi fissi medi ÷ % di margine lordo).
 - **Margine per tipo di lavoro** (titolare 03/12/2026, arredi e servizi separati): ogni fattura emessa ha un tipo (`TIPI_RICAVO`: Arredi,
