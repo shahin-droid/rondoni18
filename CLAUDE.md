@@ -354,6 +354,9 @@ Per ogni richiesta:
 - **Una categoria per fornitore** (`S.catForn`, chiave P.IVA o nome; "Categorie dei fornitori" `classForn` propone dal nome con `catSuggerita`),
   vale anche per le fatture future; una singola fattura si cambia dall'elenco (`f.cat`). `catCosto(f)`.
 - **Costi fissi senza fattura** (`S.costiFissi`: descrizione, categoria, € al mese, dal/al) contano nei mesi già passati.
+- **Riquadri di Economia** (titolare 04/12/2026): **Lavoro potenziale** (valore delle commesse attive/sospese/chiuse; Design Pack = tutti i pack
+  se aderiscono tutti, convertiti IVA esclusa) · **Fatturato** · **Da fatturare** · **Incassato** · **Da incassare**, tutto + IVA, con
+  potenziale = fatturato + da fatturare e fatturato = incassato + da incassare. Nella tabella "Per commessa" la colonna si chiama Potenziale.
 - **Conto economico BTWN** in Economia (`contoEconomicoPanel`, solo amministratore): fatturato − costi diretti = margine lordo − spese
   generali − personale = risultato; mese per mese, per categoria, punto di pareggio (costi fissi medi ÷ % di margine lordo).
 - **Margine per tipo di lavoro** (titolare 03/12/2026, arredi e servizi separati): ogni fattura emessa ha un tipo (`TIPI_RICAVO`: Arredi,
