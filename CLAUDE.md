@@ -340,11 +340,11 @@ Per ogni richiesta:
   chi, referente, data, confermata, sollecito, storico). Finché non è confermato c'è un to-do di sollecito;
   "Rispondi al cliente" prepara la mail su quando si fa il rilievo. Con le varianti e il sopralluogo
   insieme, "cantiere pronto" (`var_pronto`) e casa rilevabile si spuntano a vicenda.
-- **Fase Rilievo in passaggi** (titolare 04/12/2026; il rilievo serve all'arredo e sta nel binario arredo): `ril_rich` chiedi da quando è
-  rilevabile (impresa, cliente, architetto, cantiere: spuntato quando si registra a chi) → `ril_pronto` la casa è rilevabile dal… (data,
-  "Cambia") → `ril_app` **fissa il giorno dell'uscita** per il rilievo (appuntamento in agenda, data scelta da noi, anche dopo quella in cui è
-  rilevabile; "Cambia la data"; avviso rosso se è prima della data rilevabile; to-do una settimana prima della data rilevabile) → `ril_uscita`
-  "Rilievo fatto: caricalo" (to-do dal giorno dell'uscita). Dettagli sulle righe in `rilRiga`.
+- **Fase Rilievo in passaggi** (titolare 04/12/2026; il rilievo serve all'arredo e sta nel binario arredo): `ril_rich` chiedi quando sarà
+  rilevabile e scrivi la **data indicativa** (form senza spunte: chi, referente, data, nota) → `ril_pronto` **vicino alla data chiedi conferma**
+  (to-do da 7 gg prima, scade alla data; pulsante "Confermata" `rilConferma`, anche per tutto il cantiere; "Slitta: cambia la data" toglie la
+  conferma) → `ril_app` **fissa il giorno in cui vai a fare il rilievo** (appuntamento, "Cambia la data", avviso rosso se prima della data
+  rilevabile) → `ril_uscita` "Rilievo fatto: caricalo" (to-do dal giorno dell'uscita). Dettagli sulle righe in `rilRiga`.
 - **Fase Post rilievo** separata (titolare 04/12/2026, `postrilievo` dopo `rilievo`): riquadro "Cruscotto post-rilievo · rev. N" (`diffRilievoBox`)
   e i passaggi riprogetta/listini (`ril_adegua`), salva il cruscotto (`ril_diff`), offerta post-rilievo firmata (`ril_rifirma`); con procedura
   speciale sono facoltativi. Le commesse già oltre il rilievo scalano di una fase una volta sola (`migraPR`, `c.wfpr`, chiamata anche in `avanzaAuto`).
