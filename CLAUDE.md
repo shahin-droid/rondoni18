@@ -231,8 +231,16 @@ Per ogni richiesta:
   acquirente, prezzo, pack arredo, primo incontro, esito (non fa varianti / in uscita), accordo, fattura della fee (`fattCliId`), solleciti,
   in gestione con la D.L., schede firmate, finiture, verbale, fattura alla proprietà (`fattPropId`), interesse arredo (`formUnitaAQ`).
   La fase si calcola (`aqFase`): da contattare → accordo da firmare → fee da fatturare/incassare → scelte da firmare / in gestione → varianti
-  firmate (finiture gennaio–febbraio 2027). Filtri per edificio e fase. Niente 96 commesse: la commessa del cliente si apre solo per l'**arredo**
-  ("+ Arredo", `aqArredo` → `formNuovoContatto` con cantiere e unità). L'Excel vero resta al titolare.
+  firmate (finiture gennaio–febbraio 2027). Filtri per edificio e fase. L'Excel vero resta al titolare.
+- **Ogni unità venduta è un cliente vero** (titolare 04/12/2026, sostituisce "solo vista dell'Excel"): "Crea le commesse" (`aqCrea`, idempotente)
+  apre una commessa per acquirente "NOME · TGO 08.05.25" (`c.aq`, `contratti:'separati'`, servizio varianti) con i passaggi già fatti presi
+  dall'unità e la fee 0,5% come rata `varianti` (dalla fattura collegata). Workflow AQ (`isAQ`, `varWF`): primo contatto + primo incontro
+  (`aq_inc1`) → Accordo varianti (o "Senza varianti" `aq_novar`) → binario `WF_VAR_AQ` (step 1 alla D.L., schede firmate, step 2 finiture dal
+  `k.aq.finDal`, extracapitolato, coordinamento, verifica, difformità, verbale). To-do con il codice dell'unità; i tempi partono dalla creazione.
+  La fase in tabella si calcola dalla commessa (`aqFase`). **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
+  (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
+  (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
 
 ### Verbale di fine lavori
 - Squadre con smartphone: pagina verbale digitale con foto; anche versione cartacea.
