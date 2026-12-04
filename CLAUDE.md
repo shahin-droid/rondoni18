@@ -340,11 +340,13 @@ Per ogni richiesta:
   chi, referente, data, confermata, sollecito, storico). Finché non è confermato c'è un to-do di sollecito;
   "Rispondi al cliente" prepara la mail su quando si fa il rilievo. Con le varianti e il sopralluogo
   insieme, "cantiere pronto" (`var_pronto`) e casa rilevabile si spuntano a vicenda.
-- **Fase Rilievo in passaggi** (titolare 04/12/2026; il rilievo serve all'arredo e sta nel binario arredo): `ril_rich` chiedi quando sarà
-  rilevabile e scrivi la **data indicativa** (form senza spunte: chi, referente, data, nota) → `ril_pronto` **vicino alla data chiedi conferma**
-  (to-do da 7 gg prima, scade alla data; pulsante "Confermata" `rilConferma`, anche per tutto il cantiere; "Slitta: cambia la data" toglie la
-  conferma) → `ril_app` **fissa il giorno in cui vai a fare il rilievo** (appuntamento, "Cambia la data", avviso rosso se prima della data
-  rilevabile) → `ril_uscita` "Rilievo fatto: caricalo" (to-do dal giorno dell'uscita). Dettagli sulle righe in `rilRiga`.
+- **Fase Rilievo** (titolare 04/12/2026; il rilievo serve all'arredo e sta nel binario arredo): tre scelte in cima (`rilStato` = `c.rilievo`,
+  `rilievoMode`), ognuna con i suoi passaggi (`RILIEVO_STEPS`), niente di più articolato:
+  **Non rilevabile** (`attesa`, di base): `ril_rich` data indicativa del possibile rilievo (campo data sulla riga, `rilData`; si può scrivere già
+  creando la commessa, campo "Data indicativa del rilievo") → `ril_pronto` "Conferma la data del rilievo" (to-do da 7 gg prima, pulsante
+  "Confermata" `rilConferma`, "Slitta: cambia la data") → `ril_app` fissa il giorno in cui vai a fare il rilievo (appuntamento, "Cambia la data") →
+  `ril_uscita` rilievo fatto, caricalo. **Casa rilevabile**: subito `ril_app` (to-do da quando si sceglie, `c.rilievoDal`) → `ril_uscita`.
+  **Procedura speciale**: i passaggi della procedura speciale. Chi ha dato la data (impresa, cliente…) e la data del cantiere nel form `A.rilevabile`.
 - **Fase Post rilievo** separata (titolare 04/12/2026, `postrilievo` dopo `rilievo`): riquadro "Cruscotto post-rilievo · rev. N" (`diffRilievoBox`)
   e i passaggi riprogetta/listini (`ril_adegua`), salva il cruscotto (`ril_diff`), offerta post-rilievo firmata (`ril_rifirma`); con procedura
   speciale sono facoltativi. Le commesse già oltre il rilievo scalano di una fase una volta sola (`migraPR`, `c.wfpr`, chiamata anche in `avanzaAuto`).
