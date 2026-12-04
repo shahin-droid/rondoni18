@@ -1728,10 +1728,10 @@ function vAgenda(){
 }
 
 /* ---------- Richieste dai moduli pubblici delle campagne (titolare 04/12/2026, primo uso The Green One – Lotto 1) ----------
-   Il cliente compila la pagina pubblica arredo/?c=<codice> (fuori da Claude, senza login). FormSubmit manda la mail a info@btwn.it
+   Il cliente compila la pagina pubblica https://arredo.btwn.it/?c=<codice> (cartella docs) (fuori da Claude, senza login). FormSubmit manda la mail a info@btwn.it
    (= notifica al team) con il codice BTWNRQ1:…:FINE; il gestionale la legge da Outlook (rqControlla, ogni 5 minuti mentre è aperto)
    e crea la richiesta "Da contattare" + il to-do "Richiama…". Stesso invio = stesso rid: nessun doppione. */
-const RQ_BASE='https://shahin-droid.github.io/rondoni18/arredo/';
+const RQ_BASE='https://arredo.btwn.it/';
 const RQ_MITTENTE='submissions@formsubmit.co';
 const RQ_CASELLA='info@btwn.it';
 const RQ_STATI=['Da contattare','Contattata','Appuntamento fissato','Non interessata','Diventata commessa'];

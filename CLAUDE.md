@@ -245,9 +245,9 @@ Per ogni richiesta:
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
 
 ### Richieste dai moduli pubblici · campagne (titolare 04/12/2026, primo uso The Green One – Lotto 1 con BeCò)
-- Il gestionale vive in Claude (solo utenti invitati): il **modulo pubblico** sta fuori, in `arredo/index.html` (GitHub Pages del repo,
-  `RQ_BASE` + `?c=<codice campagna>`), da smartphone e senza login, due passaggi (tipologia, stato arredo, ambienti mancanti, entro quando,
-  facoltativi altri preventivi e budget → nome, email, telefono, nota, privacy `arredo/privacy.html`), pulsante «Chiedete di essere ricontattati».
+- Il gestionale vive in Claude (solo utenti invitati): il **modulo pubblico** sta fuori, in `docs/index.html` (GitHub Pages del repo dalla cartella `docs`, dominio **arredo.btwn.it** con `docs/CNAME`;
+  solo `docs` è pubblicato, mai la cartella principale; link `RQ_BASE` + `?c=<codice campagna>`, es. https://arredo.btwn.it/?c=tgo-l1), da smartphone e senza login, due passaggi (tipologia, stato arredo, ambienti mancanti, entro quando,
+  facoltativi altri preventivi e budget → nome, email, telefono, nota, privacy `docs/privacy.html`), pulsante «Chiedete di essere ricontattati».
   **Mai importi, voucher o contributi della proprietà nella pagina** finché non sono definiti. Testo per campagna nell'oggetto `CAMPAGNE` della pagina.
 - Invio con **FormSubmit** (nessun account; la prima volta arriva a info@btwn.it la mail di attivazione da confermare): mail a info@btwn.it = notifica
   al team, con il link al gestionale e il codice `BTWNRQ1:<base64url JSON>:FINE`. Il gestionale legge quelle mail da Outlook (`rqControlla`: casella
@@ -259,7 +259,7 @@ Per ogni richiesta:
   **Potenziale** (`rqPot`: ambienti, cucina, tipologia, stato dell'arredo, budget); ambienti, consegna, budget, altri preventivi; stato
   (Da contattare → Contattata / Appuntamento fissato chiudono il to-do; Non interessata; Diventata commessa con "Crea contatto e commessa").
 - **Campagne** (`S.campagne`, `formCampagna`): nome, codice nel link, origine, cantiere, commessa associata, chi richiama, titolo e testo della pagina.
-  Per un cantiere nuovo: campagna nel gestionale + voce in `CAMPAGNE` di `arredo/index.html`.
+  Per un cantiere nuovo: campagna nel gestionale + voce in `CAMPAGNE` di `docs/index.html`.
 
 ### Verbale di fine lavori
 - Squadre con smartphone: pagina verbale digitale con foto; anche versione cartacea.
