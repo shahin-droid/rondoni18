@@ -191,6 +191,9 @@ Per ogni richiesta:
   solo il totale) → **al cliente = offerta − quota sviluppatore**, tutto + IVA (es. offerta 18 − quota 3 = 15; in `dpCalc` `cli = off − q×1,22`
   perché gli importi sono salvati IVA inclusa). Riquadro "Come si arriva al prezzo" e pulsante "Offerta col margine x%" (`dpUnTarget`)
   nella scheda dell'appartamento; "Applica il margine target a tutti" chiede se togliere le offerte scritte a mano.
+- **Trasporto e montaggio** (titolare 09/12/2026): costo = quello del PDF del brand (circa il 10% del prezzo del brand a BTWN); **al cliente = 10%
+  dell'offerta dei prodotti** (`dpMontP`, `c.dpMontPerc`, casella "Montaggio % dell'offerta" accanto al margine target; calcolato in `dpCalc`, che
+  riscrive lo sconto cliente della voce montaggio). Tutto + IVA a schermo.
 - **Quota dello sviluppatore IVA inclusa** (titolare 03/12/2026, sostituisce "+ IVA" del 26/11): `u.dpQuota` si scrive IVA inclusa
   (es. 2.000 € = 1.639,34 € + IVA); in `dpCalc` `qI` = IVA inclusa, `q` = imponibile (colonne e rata allo sviluppatore), al cliente = offerta IVA
   incl. − quota IVA incl. (es. 19.419,16 − 2.000 = 17.419,16).
