@@ -129,7 +129,8 @@ Per ogni richiesta:
 - Gli sconti riservati a BTWN stanno **nella scheda del brand** (Brand e sconti d'acquisto, `S.fornitori`): sconto standard (`scontoAcqF`,
   anche a cascata "25+10") e sconto appartamento campione (`scontoCamp`); si possono leggere dal contratto del brand caricato nella scheda.
   Niente sconti decisi commessa per commessa: quando una riga ha il brand, lo sconto d'acquisto è quello della scheda (`scBrandStd`, `dpScFix`
-  all'apertura e dopo il caricamento dei PDF; cambiando il brand sulla riga si aggiorna subito). Oggi: Pensare Casa e IMAB 46%.
+  all'apertura e dopo il caricamento dei PDF; cambiando il brand sulla riga si aggiorna subito). Oggi: Pensare Casa e IMAB 46%; Le Comfort (divani, anche dentro i preventivi Pensare Casa) 25+10.
+  Ricaricando i PDF una voce già presente tiene il brand scelto a mano (es. divano Le Comfort).
   Il pulsante "Sconti d'acquisto per categoria" della commessa resta solo come eccezione e vince sul brand. Da fare più avanti: compattare.
 
 ### Arredo a capitolato: chi paga (deciso 26/11/2026)
