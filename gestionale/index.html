@@ -522,10 +522,11 @@ function render(){
   if(!isAdmin()&&r.view==='economia'){location.hash='#/dashboard';return}
   const fn=views[r.view]||vDashboard;
   const navKey=r.view==='commessa'||r.view==='cantiere'||r.view==='preventivo'||r.view==='postrilievo'||r.view==='verbale'?'commesse':r.view==='fornitore'?'fornitori':r.view;
-  const crumbs={richieste:'Richieste',cantiere:'Cantiere',vendite:'Preventivi e ordini',dashboard:'Panoramica',commesse:'Commesse',commessa:'Commesse',clienti:'Clienti',agenda:'Agenda',economia:'Economia',fornitori:'Brand e fornitori',impostazioni:'Impostazioni'};
+  const crumbs={richieste:'Richieste',cantiere:'Cantiere',vendite:'Preventivi e ordini',dashboard:'Panoramica',commesse:'Commesse',commessa:'Commesse',clienti:'Clienti',agenda:'Agenda',economia:'Economia',fornitori:'Brand e sconti',impostazioni:'Impostazioni'};
   const ae=document.activeElement, fk=ae&&ae.dataset&&ae.dataset.r&&ae.dataset.f?[ae.dataset.r,ae.dataset.f]:null;
   const u=me(), nAl=alerts().length;
   let sub='';if(r.view==='commessa'){const c=commessa(r.id);sub=c?' / <b>'+esc(c.nome)+'</b>':''}
+  if(r.view==='fornitore'){const f=byId('fornitori',r.id);sub=f?' / <b>'+esc(f.nome)+'</b>':''}
   if(r.view==='verbale'){const c=commessa(r.id);sub=c?` / <a href="#/commessa/${c.id}/workflow" style="color:inherit">${esc(c.nome)}</a> / <b>Verbale</b>`:''}
   if(r.view==='postrilievo'){const c=commessa(r.id);sub=c?` / <a href="#/commessa/${c.id}/preventivi" style="color:inherit">${esc(c.nome)}</a> / <b>Cruscotto post-rilievo</b>`:''}
   if(r.view==='preventivo'){const p=byId('preventivi',r.id),c=p&&commessa(p.commessaId);sub=c?` / <a href="#/commessa/${c.id}/preventivi" style="color:inherit">${esc(c.nome)}</a> / <b>${esc(p.titolo)} rev.${p.rev}</b>`:''}
@@ -535,7 +536,7 @@ function render(){
     <nav>${NAV.filter(([k])=>k!=='economia'||isAdmin()).map(([k,i,l])=>`<button class="${navKey===k?'active':''}" data-act="nav" data-h="#/${k}">${ic(i)}${l}${k==='richieste'&&(S.richieste||[]).some(r=>r.stato==='Da contattare')?` <span class="tag red" style="margin-left:auto">${S.richieste.filter(r=>r.stato==='Da contattare').length}</span>`:''}${k==='dashboard'&&nAl?` <span class="tag amber" style="margin-left:auto">${nAl}</span>`:''}</button>`).join('')}</nav>
     <div class="side-bottom"><div style="display:flex;align-items:center"><span class="avatar">${esc(initials(u.nome))}</span><div style="flex:1;min-width:0"><div style="color:#fff;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.nome)}</div><div>${esc(u.ruolo||'')}</div></div><button class="ghost small" style="color:#b8ccc5;padding:6px" title="Esci" data-act="logout">${ic('logout')}</button></div></div>
   </aside>
-  <div class="shell"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="ghost menu-btn small" data-act="menu" aria-label="Menu">${ic('menu')}</button><div class="breadcrumb">BTWN / ${r.view==='commessa'||r.view==='preventivo'||r.view==='postrilievo'||r.view==='verbale'?'<a href="#/commesse" style="color:inherit">Commesse</a>'+sub:'<b>'+crumbs[navKey]+'</b>'}</div></div>
+  <div class="shell"><header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="ghost menu-btn small" data-act="menu" aria-label="Menu">${ic('menu')}</button><div class="breadcrumb">BTWN / ${r.view==='commessa'||r.view==='preventivo'||r.view==='postrilievo'||r.view==='verbale'?'<a href="#/commesse" style="color:inherit">Commesse</a>'+sub:r.view==='fornitore'?'<a href="#/fornitori" style="color:inherit">Brand e sconti</a>'+sub:'<b>'+crumbs[navKey]+'</b>'}</div></div>
   <div class="right"><span class="subtle hide-sm" id="savestate"><span class="dot"></span>${CLOUD.on?esc(CLOUD.testo||'Dati condivisi con il team'):'Dati salvati in locale'}</span><button class="small" data-act="nuovoContatto">${ic('users')}Nuovo contatto</button><button class="primary small" data-act="newCommessa">${ic('plus')}Nuova commessa</button></div></header>
   <main class="main" id="main">${fn(r)}</main></div>`;
   if(fk){const el=document.querySelector(`[data-r="${fk[0]}"][data-f="${fk[1]}"]`);if(el){el.focus();if(el.select)el.select()}}else if(!render.keepScroll)window.scrollTo(0,0);
@@ -1957,12 +1958,12 @@ function vFornitore(r){
   const sc=f.scontoAcqF||f.scontoAcq;const ords=S.ordini.filter(o=>fornByName(o.fornitore)===f&&commessa(o.commessaId));
   const nrighe=S.preventivi.reduce((a,p)=>a+(p.righe||[]).filter(x=>fornByName(x.brand)===f).length,0);
   const kv=(l,v)=>`<div class="kv"><span>${l}</span><b style="text-align:right">${v||'—'}</b></div>`;
-  return`<div class="head"><div><div class="eyebrow">${esc(f.categoria||'Fornitore')}</div><h1>${esc(f.nome)}</h1><p>${nrighe} righe di preventivo · ${ords.length} ordini</p></div><div class="actions"><button data-act="editFornitore" data-id="${f.id}">${ic('edit')}Modifica scheda</button></div></div>
+  return`<div class="head"><div><div class="eyebrow">${esc(f.categoria||'Fornitore')}</div><h1>${esc(f.nome)}</h1><p>${nrighe} righe di preventivo · ${ords.length} ordini</p></div><div class="actions"><button data-act="nav" data-h="#/fornitori">← Tutti i brand</button><button data-act="editFornitore" data-id="${f.id}">${ic('edit')}Modifica scheda</button></div></div>
   <div class="detail-grid"><div>
     <div class="panel adm"><div class="panel-head"><h2>Condizioni commerciali</h2></div><div class="panel-body">
       ${kv("Sconto d'acquisto",sc!=null&&sc!==''?`${esc(String(sc))}${String(sc).includes('+')?' → effettivo '+scontoEff(sc)+'%':'%'}`:'<span class="tag amber">da inserire</span>')}
       ${kv('Listino',f.listinoIva==='inclusa'?'IVA inclusa: lo sconto si applica al listino ivato e in fattura si aggiunge l\'IVA':'IVA esclusa')}
-      ${kv('Sconto cliente abituale',f.scontoCli!=null&&f.scontoCli!==''?f.scontoCli+'%':'')}${kv('Provvigione',f.provvigione?f.provvigione+'%':'')}
+      ${kv('Provvigione',f.provvigione?f.provvigione+'%':'')}
       ${kv('Pagamento',esc(f.pagamento||''))}${kv('Tempi di consegna',esc(f.consegna||''))}${kv('Trasporto',esc(f.trasporto||''))}${kv('Ordine minimo',esc(f.minimo||''))}${kv('Listino in vigore',esc(f.listinoAnno||''))}
       ${f.note?`<div class="note">${esc(f.note).replace(/\n/g,'<br>')}</div>`:''}
     </div></div>
