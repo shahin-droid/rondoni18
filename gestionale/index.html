@@ -3092,8 +3092,9 @@ function dpEditor(c,u,us){const dp=u.dp=u.dp||{righe:[]},R=dp.righe=dp.righe||[]
 /* sconto d'acquisto dai PDF: i prezzi del brand sono arrotondati all'euro, quindi 1 − prezzo/listino dà 46,0057 · 45,98 · 46,09 anche se lo sconto è uno solo.
    Si prende lo sconto più frequente della commessa (al mezzo punto) e le voci entro 0,35 punti si allineano a quello; le voci con un altro sconto (es. il divano) restano. */
 /* sconto d'acquisto vero per categoria della commessa (titolare 09/12/2026: divano 25+10 = 32,5%), vince su quello ricavato dal PDF */
-function dpScFix(c){const M=c.dpScCat||{};const ks=Object.keys(M).filter(k=>scontoEff(M[k])!=null);if(!ks.length)return 0;let ch=0;
-  [...unitaDi(c.id).flatMap(u=>(u.dp&&u.dp.righe)||[]),...(c.dpAbaco||[])].forEach(r=>{if(!ks.includes(r.cat)||!+r.listino)return;const v=scontoEff(M[r.cat]);if(+r.scAcq!==v){r.scAcq=v;ch++}});return ch}
+const scBrandStd=fo=>{if(!fo)return null;const d=fo.scontoAcqF||fo.scontoAcq;const v=d!=null&&d!==''?d:fo.scontoRiv;return scontoEff(v)};
+function dpScFix(c){const M=c.dpScCat||{};const ks=Object.keys(M).filter(k=>scontoEff(M[k])!=null);let ch=0;
+  [...unitaDi(c.id).flatMap(u=>(u.dp&&u.dp.righe)||[]),...(c.dpAbaco||[])].forEach(r=>{const fo=fornByName(r.brand);if(fo&&r.brand!==fo.nome){r.brand=fo.nome;ch++}if(!+r.listino||r.cat==='Trasporto e montaggio')return;const v=ks.includes(r.cat)?scontoEff(M[r.cat]):scBrandStd(fo);if(v==null)return;if(+r.scAcq!==v||r.scAcq===''){r.scAcq=v;ch++}});return ch}
 function dpScontoComune(c){const L=[...unitaDi(c.id).flatMap(u=>(u.dp&&u.dp.righe)||[]),...(c.dpAbaco||[])].filter(r=>r.fonte==='PDF'&&r.scAcq!==''&&r.scAcq!=null&&+r.scAcq>0&&+r.listino>0);
   const n={};L.forEach(r=>{const k=Math.round(+r.scAcq*2)/2;n[k]=(n[k]||0)+1});const best=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];if(!best||best[1]<3)return 0;const v=+best[0];
   let ch=0;L.forEach(r=>{if(Math.abs(+r.scAcq-v)<0.35&&+r.scAcq!==v){r.scAcq=v;ch++}});return ch}
@@ -4160,13 +4161,13 @@ document.addEventListener('change',e=>{
   if(d.change==='scDiff'){const p=byId('preventivi',d.id);p.scDiff=t.value===''?null:+t.value;save();render.keepScroll=true;render();return}
   if(d.change==='selUnita'){ui.selUnita=ui.selUnita||new Set();if(t.checked)ui.selUnita.add(d.u);else ui.selUnita.delete(d.u);render.keepScroll=true;render();return}
   if(d.change==='dpAb'){const c=commessa(d.id),x=(c.dpAbaco||[]).find(y=>y.id===d.r);if(!x)return;const f=d.f;if(f==='fisso')x.fisso=t.checked;else if(['listino','scAcq','scCli'].includes(f))x[f]=t.value===''?'':(t.dataset.iva?r2(+t.value*dpK(c)):+t.value);else x[f]=t.value;
-    if(f==='brand'&&(x.scAcq===''||x.scAcq==null)){const fo=fornByName(x.brand);if(fo){const sa=fo.scontoAcqF?scontoEff(fo.scontoAcqF):fo.scontoAcq;if(sa!=null&&sa!==''){x.scAcq=+sa;toast(`${fo.nome}: sconto d'acquisto ${sa}% caricato`)}}}
+    if(f==='brand'){const sa=scBrandStd(fornByName(x.brand));if(sa!=null){x.scAcq=sa;dpScFix(c);toast(`${x.brand}: sconto d'acquisto ${sa}% dalla scheda del brand`)}else if(x.brand)toast(`${x.brand} non ha uno sconto nella scheda del brand: aggiungilo in Brand e sconti d'acquisto`)}
     unitaDi(c.id).forEach(u=>dpAggiorna(c,u));save();render.keepScroll=true;render();return}
   if(d.change==='dpAss'){const u=byId('unita',d.u),c=commessa(u.commessaId);u.dpAss=u.dpAss||{};if(t.value){const x=(c.dpAbaco||[]).find(y=>y.id===t.value);u.dpAss[d.slot]={id:t.value,qta:x&&x.qta||1}}else delete u.dpAss[d.slot];dpAggiorna(c,u);save();render.keepScroll=true;render();return}
   if(d.change==='dpAssQ'){const u=byId('unita',d.u),c=commessa(u.commessaId);if(u.dpAss&&u.dpAss[d.slot])u.dpAss[d.slot].qta=+t.value;dpAggiorna(c,u);save();render.keepScroll=true;render();return}
   if(d.change==='dpRiga'){const u=byId('unita',d.u),c=commessa(u.commessaId),r=((u.dp||{}).righe||[]).find(x=>x.id===d.r);if(!r)return;const f=d.f;
     if(f==='fisso')r.fisso=t.checked;else if(['qta','listino','scAcq','scCli'].includes(f))r[f]=t.value===''?'':(t.dataset.iva?r2(+t.value*dpK(c)):+t.value);else r[f]=t.value;
-    if(f==='brand'&&r.cat!=='Trasporto e montaggio'&&(r.scAcq===''||r.scAcq==null)){const fo=fornByName(r.brand);if(fo){const sa=fo.scontoAcqF?scontoEff(fo.scontoAcqF):fo.scontoAcq;if(sa!=null&&sa!==''){r.scAcq=+sa;toast(`${fo.nome}: sconto d'acquisto ${sa}% caricato`)}}}
+    if(f==='brand'&&r.cat!=='Trasporto e montaggio'){const sa=scBrandStd(fornByName(r.brand));if(sa!=null){r.scAcq=sa;dpScFix(c);toast(`${r.brand}: sconto d'acquisto ${sa}% dalla scheda del brand`)}else if(r.brand)toast(`${r.brand} non ha uno sconto nella scheda del brand: aggiungilo in Brand e sconti d'acquisto`)}
     if(f==='cat')r.fisso=CAT_DP_FISSI.includes(r.cat);
     dpAggiorna(c,u);save();render.keepScroll=true;render();return}
   if(d.change==='dpUnita'){const u=byId('unita',d.u),c=commessa(u.commessaId);const v=t.value===''?'':(t.dataset.iva?r2(+t.value*dpK(c)):+t.value);if(d.f==='dpQuota')u.dpQuota=v===''?null:v;else{u.dp=u.dp||{righe:[]};u.dp[d.f]=v}dpAggiorna(c,u);save();render.keepScroll=true;render();return}
