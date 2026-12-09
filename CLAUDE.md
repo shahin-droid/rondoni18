@@ -191,6 +191,8 @@ Per ogni richiesta:
   solo il totale) → **al cliente = offerta − quota sviluppatore**, tutto + IVA (es. offerta 18 − quota 3 = 15; in `dpCalc` `cli = off − q×1,22`
   perché gli importi sono salvati IVA inclusa). Riquadro "Come si arriva al prezzo" e pulsante "Offerta col margine x%" (`dpUnTarget`)
   nella scheda dell'appartamento; "Applica il margine target a tutti" chiede se togliere le offerte scritte a mano.
+- **Sconti d'acquisto per categoria** (titolare 09/12/2026): pulsante nella barra dei preventivi (`dpScCat`, `c.dpScCat`, es. Divano "25+10" =
+  32,5%): vince sullo sconto ricavato dal PDF in tutti gli appartamenti, anche ricaricando i PDF (`dpScFix`, anche all'apertura).
 - **Trasporto e montaggio** (titolare 09/12/2026): costo = quello del PDF del brand (circa il 10% del prezzo del brand a BTWN); **al cliente = 10%
   dell'offerta dei prodotti** (`dpMontP`, `c.dpMontPerc`, casella "Montaggio % dell'offerta" accanto al margine target; calcolato in `dpCalc`, che
   riscrive lo sconto cliente della voce montaggio). Tutto + IVA a schermo.
