@@ -203,6 +203,9 @@ Per ogni richiesta:
   nella scheda dell'appartamento; "Applica il margine target a tutti" chiede se togliere le offerte scritte a mano.
 - **Sconti d'acquisto per categoria** (titolare 09/12/2026): pulsante nella barra dei preventivi (`dpScCat`, `c.dpScCat`, es. Divano "25+10" =
   32,5%): vince sullo sconto ricavato dal PDF in tutti gli appartamenti, anche ricaricando i PDF (`dpScFix`, anche all'apertura).
+- **Offerte inviate = bloccate** (titolare 09/12/2026): quando i Design Pack sono stati mandati, "🔒 Blocca le offerte (inviate)" (`c.dpOffLock` = data,
+  `dpMargCtrl`): l'offerta al cliente non si ricalcola più (margine target, "→ x%", sconto cliente delle righe fermi); se cambia il costo (sconti dei brand)
+  cambia solo il **margine reale** di BTWN (`dpMargReale`), mostrato al posto del margine target. Branda Castiglioni bloccata il 09/12/2026 (24,9% → 26,4%).
 - **Trasporto e montaggio** (titolare 09/12/2026): costo = quello del PDF del brand (circa il 10% del prezzo del brand a BTWN); **al cliente = 10%
   dell'offerta dei prodotti** (`dpMontP`, `c.dpMontPerc`, casella "Montaggio % dell'offerta" accanto al margine target; calcolato in `dpCalc`, che
   riscrive lo sconto cliente della voce montaggio). Tutto + IVA a schermo.
