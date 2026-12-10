@@ -124,6 +124,8 @@ Per ogni richiesta:
 - Campo "Oggetto" con menu (cucina, mobile bagno, armadio, tavolo, sedie, madia, mobile TV, letto,
   comodino, scrivania) e testo libero.
 - Riordini: Binova dal portale, Lema via mail. Nessuna trattenuta al cliente.
+- Nel preventivo "Sconto cliente su tutte" (`scontoTutte`) e "Prezzo obiettivo" (`obiettivoPrev`) usano `openForm` con offerta e margine
+  calcolati mentre scrivi (prima usavano `prompt`, che dentro Claude non funziona; 10/12/2026).
 
 ### Brand e sconti d'acquisto (titolare 09/12/2026)
 - Gli sconti riservati a BTWN stanno **nella scheda del brand** (voce **Brand e sconti** nel menu a sinistra, `#/fornitori`, `S.fornitori`): sconto standard (`scontoAcqF`,
