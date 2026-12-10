@@ -104,6 +104,9 @@ Per ogni richiesta:
   quota alle rate esistenti; una nuova revisione della stessa offerta sostituisce la precedente.
   Mai due "Saldo". I doppioni vecchi si uniscono all'avvio (`unisciRateDoppie`).
 - La rata Home Book ha trigger `hb` (non `firma`): non deve toccare il contratto arredi.
+- **Fattura unica della merce** (titolare 10/12/2026, primo uso fornitura lampade): termini di pagamento "Fornitura · fattura unica" (`forn1`,
+  100% con trigger `ordine`: senza incasso la merce non si ordina). I passaggi di pagamento senza rata nel piano spariscono dal workflow
+  (`trigFornitura`, `TRIG_STEP`, wrapper di `wfSteps`): niente "Acconto alla firma" e "Saldo", all'ordine "Fattura unica di tutta la merce".
 - **Fatture e verifica incassi vanno all'amministratore** (passaggi `hb_fatt`, `hb_pagato`,
   `var_fatt`, `var_pagato` assegnati via `respStep`); si possono passare a un collega.
 - La fee varianti è legata al binario varianti, l'Home Book alla fase Home Book.
