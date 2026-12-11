@@ -549,6 +549,13 @@ Per ogni richiesta:
 
 ## Da fare (prossimi passi)
 
+- **Semplificazione** (titolare 11/12/2026: il gestionale è troppo frastagliato). Il workflow non può essere unico: BTWN fa lavori diversi con
+  regole d'ingaggio diverse. Proposta: **modello di commessa** (Privato, Cliente di cantiere convenzionato, Acquirente AQ varianti, Proprietà AQ,
+  B2B Design Pack, Servizi B2B, Fornitura semplice) → **accordo** (cantiere/accordo quadro, regole ereditate) → **commessa** (solo eccezioni); i
+  modelli usano gli stessi blocchi di lavoro dentro 5 macro-fasi. Tappa 0 = mappa dei modelli (artifact "Mappa dei modelli di commessa"), da
+  verificare con Matteo e Alberto prima di toccare il codice. Poi: scheda "Regole del gioco" + "Adesso" in cima alla commessa, cruscotto
+  Oggi / Settimana / In attesa di altri, semafori soldi e documenti, modelli veri. Regola: ogni nuovo tipo di lavoro = nuovo modello fatto con
+  i blocchi esistenti, mai passaggi aggiunti alle commesse degli altri.
 - **Fattura SMART**: richiesta API/integrazione inviata al commercialista il 24/11/2026 (da girare a
   Wolters Kluwer). In attesa di risposta: se c'è un accesso, collegamento automatico dopo lo sgancio.
 
