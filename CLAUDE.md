@@ -556,6 +556,9 @@ Per ogni richiesta:
   verificare con Matteo e Alberto prima di toccare il codice. Poi: scheda "Regole del gioco" + "Adesso" in cima alla commessa, cruscotto
   Oggi / Settimana / In attesa di altri, semafori soldi e documenti, modelli veri. Regola: ogni nuovo tipo di lavoro = nuovo modello fatto con
   i blocchi esistenti, mai passaggi aggiunti alle commesse degli altri.
+  Verifica sulle 113 commesse (11/12/2026): le regole d'ingaggio iniziali sono 5 (servizi + chi fa il progetto, contratti, accordo sopra,
+  fonte dei documenti, chi paga — quest'ultima comanda i soldi, non i passaggi); spiegano 90 percorsi su 113. Le altre differenze sono scelte prese
+  durante il lavoro (esito del primo incontro AQ, difetti nel verbale, pianta di massima): restano dentro il loro blocco, non si chiedono all'inizio.
 - **Fattura SMART**: richiesta API/integrazione inviata al commercialista il 24/11/2026 (da girare a
   Wolters Kluwer). In attesa di risposta: se c'è un accesso, collegamento automatico dopo lo sgancio.
 
