@@ -282,7 +282,10 @@ Per ogni richiesta:
   Contratto **a mano** (titolare 11/12/2026, cliente che non lo vuole per mail): "A mano all'incontro" sulla riga del contratto (`c.aqContrMano`): i due
   passaggi del contratto diventano facoltativi e in "Incontro fatto" la spunta "firmato all'incontro" li segna con la data dell'incontro.
   **La procedura varianti parte solo dopo la fee incassata** (`aqVarOk`: incontro fatto + accordo firmato + `var_pagato`; chi aveva già iniziato il
-  binario continua). Fa varianti → fattura della fee secondo contratto → incasso → binario. Non fa varianti → nessuna fattura. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  binario continua). Fa varianti → fattura della fee secondo contratto → incasso → binario. Non fa varianti → nessuna fattura.
+  Terzo esito **"Ci deve pensare"** (titolare 11/12/2026, `c.aqEsito='pensa'`): si sceglie quando risentirlo (rinvio `c.rinvii.aq_decide`, di base 7 gg);
+  la fase dopo diventa "Il cliente ci sta pensando" (`aq_decide`, pulsante "Ha deciso" = stessa finestra), niente fee né varianti finché non decide.
+  In tabella "Ci sta pensando · risentire il …" (`pensa`); anche nella scheda dell'unità. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
   (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
   (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
