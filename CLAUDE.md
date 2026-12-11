@@ -288,8 +288,9 @@ Per ogni richiesta:
   In tabella "Ci sta pensando · risentire il …" (`pensa`); anche nella scheda dell'unità.
   L'esito resta **scritto sulla riga** "Primo incontro varianti fatto" (`aqEsitoTag`: "Esito: fa varianti / non fa varianti / ci sta pensando · risentire il …",
   con "Cambia"); lo storico delle decisioni in `c.aqEsitoLog` (passando sopra l'etichetta). Spuntare la casella dell'incontro apre la finestra dell'esito.
-  **Diario dei contatti** (titolare 11/12/2026, `aqDiarioHtml` in cima alla fase 1 delle commesse AQ): note libere "+ Nota" (`c.aqDiario`, es. "chiamato,
-  non risponde"), i rinvii fatti con "Rimanda" (anche dal diario stesso) e gli esiti dell'incontro con le loro note, dal più recente. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  **Storico per passaggio** (titolare 11/12/2026, sostituisce il "Diario dei contatti" in cima alla fase): sotto ogni riga della fase 1 AQ ci sono
+  "+ Nota" e "Rimanda" e, a tendina, "Storico di questo passaggio: N voci · rimandato X volte" (`aqStoria`, `aqDiario(c,k)`): note (`c.aqDiario` con `k`),
+  rinvii ed esiti dell'incontro (`c.aqEsitoLog` con `k`), dal più recente. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
   (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
   (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
