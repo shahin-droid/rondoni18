@@ -134,10 +134,18 @@ $('#f').onsubmit=async e=>{e.preventDefault();
   const body={_subject:`[BTWN] Richiesta arredo · ${C.nome} · ${d.nome.toUpperCase()}`,_template:'table',_captcha:'false',_replyto:d.email,
     'Campagna':C.nome+' (origine '+C.origine+')','Nome e cognome':d.nome,'Email':d.email,'Telefono':d.tel,'Appartamento':d.tipologia,'Stato arredo':d.statoArredo,'Ambienti da arredare':d.ambienti.join(', '),
     'Consegna e montaggio':d.entro,'Altri preventivi':d.altriPrev||'—','Budget':d.budget||'—','Nota':d.nota||'—','Scheda nel gestionale':GESTIONALE+' (Richieste)','Codice per il gestionale':'BTWNRQ1:'+b64(JSON.stringify(d))+':FINE'};
-  try{const r=await fetch(DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+  /* il codice si salva subito: se si riprova (anche dopo un errore) resta lo stesso e il gestionale non fa doppioni */
+  store.set(K,{h,rid:d.rid});
+  const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tmo=setTimeout(()=>ctl&&ctl.abort(),20000);
+  try{const r=await fetch(DEST,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined});clearTimeout(tmo);const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||'invio');
-    store.set(K,{h,rid:d.rid});$('#p1').hidden=$('#p2').hidden=true;$('.steps').hidden=true;$('#ok').hidden=false;window.scrollTo({top:$('.card').offsetTop-12,behavior:'smooth'})}
-  catch(err){btn.disabled=false;btn.textContent='Chiedete di essere ricontattati';$('#e2').innerHTML='Non siamo riusciti a inviare la richiesta. Riprovate tra poco oppure scriveteci a <a href="mailto:info@btwn.it">info@btwn.it</a>.'}};
+    $('#p1').hidden=$('#p2').hidden=true;$('.steps').hidden=true;$('#ok').hidden=false;window.scrollTo({top:$('.card').offsetTop-12,behavior:'smooth'})}
+  catch(err){clearTimeout(tmo);btn.disabled=false;btn.textContent='Riprova a inviare';
+    /* alternativa: mail già scritta con i dati e il codice, che il gestionale legge come il modulo */
+    const testo=Object.entries(body).filter(([k])=>k[0]!=='_'&&k!=='Scheda nel gestionale').map(([k,v])=>k+': '+v).join('\n');
+    const mt='mailto:info@btwn.it?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent('Buongiorno, vorrei essere ricontattato.\n\n'+testo);
+    $('#e2').innerHTML='La connessione è lenta e la richiesta non è partita. Premete di nuovo «Riprova a inviare» oppure <a id="mailfb">inviatela via email</a> (si apre una mail già compilata: basta premere Invia).';
+    $('#mailfb').href=mt}};
 </script>
 </body>
 </html>

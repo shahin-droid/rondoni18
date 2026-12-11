@@ -1812,7 +1812,7 @@ const RQ={run:false,last:0,err:'',visti:new Set(),ultimo:''};
 async function rqControlla(manuale){if(!MCP){if(manuale)toast('Serve il gestionale dentro Claude con Microsoft 365 collegato');return}
   if(RQ.run||(!manuale&&Date.now()-RQ.last<4*60000))return;RQ.run=true;RQ.last=Date.now();let nuove=0;
   try{const cerca=async x=>{try{return spJson(await m365('outlook_email_search',{limit:25,...x}))}catch(e){if(x.mailboxOwnerEmail||(e&&e.code==='tool_error'))return[];throw e}};
-    let L=[...await cerca({sender:RQ_MITTENTE}),...await cerca({query:'"Richiesta arredo"'}),...await cerca({mailboxOwnerEmail:RQ_CASELLA,sender:RQ_MITTENTE})];
+    let L=[...await cerca({sender:RQ_MITTENTE}),...await cerca({query:'"Richiesta arredo"'}),...await cerca({mailboxOwnerEmail:RQ_CASELLA,sender:RQ_MITTENTE}),...await cerca({mailboxOwnerEmail:RQ_CASELLA,query:'"Richiesta arredo"'})];
     const ids=new Set();L=L.filter(x=>x&&x.uri&&x.id&&/\[BTWN\] Richiesta arredo/i.test(x.subject||'')&&!ids.has(x.id)&&ids.add(x.id)&&!RQ.visti.has(x.id)&&!(S.richieste||[]).some(r=>r.mailId===x.id));
     for(const x of L){RQ.visti.add(x.id);try{const r=await m365('read_resource',{uri:x.uri});const j=spJson(r)[0]||{};const html=(j.body&&j.body.content)||j.bodyPreview||spTesti(r).join(' ');
       const d=rqDecodifica(String(html).replace(/<[^>]*>/g,'').replace(/\s+/g,''));if(d&&rqDaDati(d,x))nuove++}catch(e){}}
