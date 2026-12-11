@@ -278,7 +278,11 @@ Per ogni richiesta:
   varianti mandato e **firmato prima dell'incontro** (`var_acc_invio`, `var_accordo`) → **incontro fatto con l'esito** (`aq_inc1`, "Incontro fatto",
   `A.aqEsitoInc`: fa varianti / non fa varianti). Se non fa varianti contratto e fee non servono (facoltativi) e resta la conferma scritta `aq_novar`;
   se fa varianti la fase dopo è la fee (`var_pagato`) e il binario varianti parte con accordo firmato + incontro fatto. Fasi in tabella: Incontro da
-  fissare (`fissa`), Primo incontro fissato (`inc`). Migrazione una tantum `c.aqApp2`. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  fissare (`fissa`), Primo incontro fissato (`inc`). Migrazione una tantum `c.aqApp2`.
+  Contratto **a mano** (titolare 11/12/2026, cliente che non lo vuole per mail): "A mano all'incontro" sulla riga del contratto (`c.aqContrMano`): i due
+  passaggi del contratto diventano facoltativi e in "Incontro fatto" la spunta "firmato all'incontro" li segna con la data dell'incontro.
+  **La procedura varianti parte solo dopo la fee incassata** (`aqVarOk`: incontro fatto + accordo firmato + `var_pagato`; chi aveva già iniziato il
+  binario continua). Fa varianti → fattura della fee secondo contratto → incasso → binario. Non fa varianti → nessuna fattura. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
   (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
   (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
