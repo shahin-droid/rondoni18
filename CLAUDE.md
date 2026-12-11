@@ -272,7 +272,13 @@ Per ogni richiesta:
   dall'unità e la fee 0,5% come rata `varianti` (dalla fattura collegata). Workflow AQ (`isAQ`, `varWF`): primo contatto + primo incontro
   (`aq_inc1`) → Accordo varianti (o "Senza varianti" `aq_novar`) → binario `WF_VAR_AQ` (step 1 alla D.L., schede firmate, step 2 finiture dal
   `k.aq.finDal`, extracapitolato, coordinamento, verifica, difformità, verbale). To-do con il codice dell'unità; i tempi partono dalla creazione.
-  La fase in tabella si calcola dalla commessa (`aqFase`). **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  La fase in tabella si calcola dalla commessa (`aqFase`).
+  **Primo contatto AQ** (titolare 11/12/2026, `aqContattoSt`): presentazione di BTWN e della gestione varianti (`contatto`) → **fissa la data del primo
+  incontro** (`aq_app`, "Fissa l'incontro"; se il cliente dice di risentirsi più avanti: "Rimanda" con la data del richiamo) → contratto di gestione
+  varianti mandato e **firmato prima dell'incontro** (`var_acc_invio`, `var_accordo`) → **incontro fatto con l'esito** (`aq_inc1`, "Incontro fatto",
+  `A.aqEsitoInc`: fa varianti / non fa varianti). Se non fa varianti contratto e fee non servono (facoltativi) e resta la conferma scritta `aq_novar`;
+  se fa varianti la fase dopo è la fee (`var_pagato`) e il binario varianti parte con accordo firmato + incontro fatto. Fasi in tabella: Incontro da
+  fissare (`fissa`), Primo incontro fissato (`inc`). Migrazione una tantum `c.aqApp2`. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
   (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
   (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
