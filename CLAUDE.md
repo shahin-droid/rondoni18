@@ -285,7 +285,9 @@ Per ogni richiesta:
   binario continua). Fa varianti → fattura della fee secondo contratto → incasso → binario. Non fa varianti → nessuna fattura.
   Terzo esito **"Ci deve pensare"** (titolare 11/12/2026, `c.aqEsito='pensa'`): si sceglie quando risentirlo (rinvio `c.rinvii.aq_decide`, di base 7 gg);
   la fase dopo diventa "Il cliente ci sta pensando" (`aq_decide`, pulsante "Ha deciso" = stessa finestra), niente fee né varianti finché non decide.
-  In tabella "Ci sta pensando · risentire il …" (`pensa`); anche nella scheda dell'unità. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
+  In tabella "Ci sta pensando · risentire il …" (`pensa`); anche nella scheda dell'unità.
+  L'esito resta **scritto sulla riga** "Primo incontro varianti fatto" (`aqEsitoTag`: "Esito: fa varianti / non fa varianti / ci sta pensando · risentire il …",
+  con "Cambia"); lo storico delle decisioni in `c.aqEsitoLog` (passando sopra l'etichetta). Spuntare la casella dell'incontro apre la finestra dell'esito. **Azioni su più clienti** (spunta + barra, `formAqBulk`): segna un passaggio, solleciti
   (una bozza Outlook per cliente), fatture della fee (numero e data → Fatturata), attiva l'arredo. L'**arredo** si attiva nella stessa commessa
   (`aqAttivaArredo`: aggiunge Fornitura arredi, compaiono le fasi arredo). Le commesse AQ senza arredo e la commessa della proprietà
   (`c.aqProp`, B2B con le rate 0,2%) non compaiono nell'elenco Commesse se non cercate.
