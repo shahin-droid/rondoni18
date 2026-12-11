@@ -72,6 +72,9 @@ Per ogni richiesta:
   più avanti" (`ui.attAvanti`, titolare 02/12/2026) apre la sezione "Più avanti" per portarsi avanti con il lavoro. I **to-do** (`S.todo`) sono
   promemoria liberi (a mano, ripetuti, avvisi); le attività si calcolano dal workflow e spariscono facendo il passaggio.
 - Il workflow è una **catena rigida di to-do con promemoria**: niente deve essere dimenticato.
+- **Righe delle attività senza pulsanti** (titolare 11/12/2026, `rigaAttivita`): solo il testo cliccabile e "Apri", che portano dentro la commessa
+  (workflow, servizi o ordini); spunte, Rimanda, Passa e le altre azioni si fanno lì. "Rimanda" è sulla riga del primo passaggio da fare della fase
+  attuale o del binario (`rinvioRiga`; nelle commesse AQ sotto ogni passaggio della fase 1).
 - **Rimanda un'attività** (titolare 10/12/2026, es. cliente che dice "ci sentiamo più avanti"): pulsante "Rimanda" sulla riga delle attività
   (`A.rimanda`, `c.rinvii[rk]` = {al, nota, il, da}; `rk` = passaggio). Fino alla data l'attività non è in ritardo e sta in "Più avanti";
   da quella data torna (scadenza = `al`). Si rimanda di nuovo o si toglie il rinvio dalla stessa finestra. Non spunta nulla.
